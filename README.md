@@ -2,6 +2,10 @@
 
 Astro, статический сайт, RU/KG.
 
+- Сайт: https://sub009ri.github.io/bio-olympiad-kg/
+- Админка: https://sub009ri.github.io/bio-olympiad-kg/admin/ (вход «Войти с помощью токена доступа»)
+- Публикация: GitHub Actions → GitHub Pages при каждом коммите в `main` (`.github/workflows/deploy.yml`).
+
 ## Команды
 
 - `npm install` — установить зависимости
@@ -25,7 +29,7 @@ Astro, статический сайт, RU/KG.
 
 ## Публикация
 
-Vercel или Netlify: импортировать репозиторий, команда сборки `npm run build`, папка `dist`, переменная `PUBLIC_FORM_ENDPOINT`.
+GitHub Pages, автоматически. URL Apps Script задаётся в репозитории: Settings → Secrets and variables → Actions → Variables → `PUBLIC_FORM_ENDPOINT`, затем перезапустить workflow «Deploy to GitHub Pages». Для своего домена: Settings → Pages → Custom domain и `BASE_PATH: /` в workflow.
 
 ## Админка `/admin`
 
@@ -35,11 +39,9 @@ Vercel или Netlify: импортировать репозиторий, ком
 
 Для работы на опубликованном сайте один раз настроить:
 
-1. Создать репозиторий на GitHub и запушить в него этот проект (ветка `main`).
-2. В `public/admin/config.yml` заменить `OWNER/bio-olympiad-kg` на `<ваш-логин>/<имя-репозитория>`, закоммитить.
-3. Подключить репозиторий к Vercel или Netlify (сборка `npm run build`, папка `dist`) — каждый коммит будет автоматически публиковаться.
-4. Создать токен: GitHub → Settings → Developer settings → Fine-grained tokens → доступ только к этому репозиторию, право **Contents: Read and write**.
-5. Открыть `https://<сайт>/admin/` → «Sign In with Token» → вставить токен.
+1. (Уже сделано) Репозиторий `Sub009ri/bio-olympiad-kg`, публикация через GitHub Pages.
+2. Создать токен: GitHub → Settings → Developer settings → Fine-grained tokens → доступ только к этому репозиторию, право **Contents: Read and write**.
+3. Открыть https://sub009ri.github.io/bio-olympiad-kg/admin/ → «Войти с помощью токена доступа» → вставить токен. Кнопка «Войти через GitHub» без отдельного OAuth-сервера не работает — используйте токен.
 
 Дать доступ другому редактору — добавить его в collaborators репозитория, он создаёт свой токен.
 
