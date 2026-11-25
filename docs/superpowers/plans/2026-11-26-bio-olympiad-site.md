@@ -2719,3 +2719,23 @@ Expected: все тесты PASS, `Complete!`, без предупреждени
 - [ ] **Step 5: Скриншот для владельца**
 
 Сделать скриншоты hero (`/ru/`) и графика, показать пользователю вместе со списком того, что нужно от владельца: контакты, фото команды, PDF положения, проверка кыргызского перевода, написание имени «Бектаяр Амиркан», развёртывание Apps Script.
+
+---
+
+## Изменения после добавления админки (применяются при реализации)
+
+- `schedule.json` без отдельного объекта `registration`: окно регистрации берётся из события `registration` функцией `registrationWindow(events): { open: string; close: string }` в `src/lib/schedule.ts`. Все места, где использовалось `schedule.registration`, используют `registrationWindow(schedule.events)`.
+- Тест `schedule.json` сравнивает даты через `Date.parse`, а не строки (CMS сохраняет ISO в UTC).
+- Apps Script читает `OPEN`/`CLOSE` из свойств скрипта (с дефолтами из документа).
+
+### Task 14: Админ-панель `/admin` (Sveltia CMS)
+
+**Files:**
+- Create: `public/admin/index.html`, `public/admin/config.yml`
+- Modify: `README.md` (раздел «Админка»)
+
+- [ ] **Step 1:** `public/admin/index.html` подключает `https://unpkg.com/@sveltia/cms@0.262.1/dist/sveltia-cms.js`, `<meta name="robots" content="noindex">`.
+- [ ] **Step 2:** `public/admin/config.yml`: backend `github` (`repo: OWNER/bio-olympiad-kg`, `branch: main`), `media_folder: public/team`, `public_folder: /team`; коллекция «Данные» (files: `src/data/schedule.json`, `team.json`, `contacts.json`) и «Тексты» (files: `src/i18n/ru.json`, `src/i18n/kg.json` с общей схемой полей через YAML-якорь). Поля повторяют структуру JSON 1:1, id событий и ключи ролей — `select`/скрытые, чтобы не ломать связи.
+- [ ] **Step 3:** Проверка: `npm run build` копирует `dist/admin/`; `/admin/` открывается в превью и показывает экран входа без ошибок в консоли.
+- [ ] **Step 4:** README: как создать репозиторий, вписать `repo`, создать fine-grained токен (Contents: Read and write), войти в `/admin`, как работает публикация.
+- [ ] **Step 5:** Commit.
