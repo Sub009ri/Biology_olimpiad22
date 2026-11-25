@@ -1,0 +1,14 @@
+---
+import { withBase } from '../lib/url';
+const target = withBase('/ru/');
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>Всекыргызстанская олимпиада по биологии</title>
+  </head>
+  <body><a href={target}>Перейти на сайт</a></body>
+</html>

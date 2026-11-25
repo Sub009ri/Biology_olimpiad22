@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 import Tunduk from './Tunduk.astro';
 import regions from '../data/regions.json';
 import { GRADES } from '../lib/validate';
@@ -21,19 +22,19 @@ const msgs = { ...f.errors, sending: f.sending };
   <div class="panel card" data-panel="before" hidden>
     <h2>{f.beforeTitle}</h2>
     <p>{f.beforeText}</p>
-    <a class="btn" href={`/${lang}/`}>{f.backHome}</a>
+    <a class="btn" href={withBase(`/${lang}/`)}>{f.backHome}</a>
   </div>
 
   <div class="panel card" data-panel="closed" hidden>
     <h2>{f.closedTitle}</h2>
     <p>{f.closedText}</p>
-    <a class="btn" href={`/${lang}/#schedule`}>{f.backHome}</a>
+    <a class="btn" href={withBase(`/${lang}/#schedule`)}>{f.backHome}</a>
   </div>
 
   <div class="panel card success" data-panel="success" hidden>
     <h2>{f.successTitle}</h2>
     <p>{f.successBefore} <strong data-success-email></strong> {f.successAfter}</p>
-    <a class="btn" href={`/${lang}/`}>{f.backHome}</a>
+    <a class="btn" href={withBase(`/${lang}/`)}>{f.backHome}</a>
   </div>
 
   <form class="panel card" data-panel="form" novalidate hidden>

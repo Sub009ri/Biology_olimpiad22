@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 import { existsSync } from 'node:fs';
 import SectionTitle from './SectionTitle.astro';
 import Faq from './Faq.astro';
@@ -37,7 +38,7 @@ const hasPdf = existsSync('public/polozhenie.pdf');
         ))}
       </div>
     </details>
-    {hasPdf && <a class="btn pdf" href="/polozhenie.pdf" download>{d.rules.pdf}</a>}
+    {hasPdf && <a class="btn pdf" href={withBase('/polozhenie.pdf')} download>{d.rules.pdf}</a>}
 
     <Faq lang={lang} />
   </div>
@@ -45,7 +46,7 @@ const hasPdf = existsSync('public/polozhenie.pdf');
 
 <style>
   .cards { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-  .cards .card { position: relative; background: rgba(255, 255, 255, 0.6) url(/ornament/curl.svg) no-repeat right 10px top 10px; }
+  .cards .card { position: relative; background: rgba(255, 255, 255, 0.6) url('../assets/ornament/curl.svg') no-repeat right 10px top 10px; }
   .cards p { margin: 0; }
   .awards { border: 2px solid var(--gold); margin-bottom: 24px; }
   .awards ul { margin: 0; padding-left: 20px; }

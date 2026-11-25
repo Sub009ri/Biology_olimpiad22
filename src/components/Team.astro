@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 import SectionTitle from './SectionTitle.astro';
 import team from '../data/team.json';
 import { initials } from '../lib/text';
@@ -24,7 +25,7 @@ const groups = [
             <li class="member reveal">
               <div class="hex-frame">
                 <div class="hex">
-                  {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" /> : <span>{initials(m.name)}</span>}
+                  {m.photo ? <img src={withBase(m.photo)} alt={m.name} loading="lazy" /> : <span>{initials(m.name)}</span>}
                 </div>
               </div>
               <p class="name">{m.name}</p>

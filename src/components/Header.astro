@@ -1,15 +1,16 @@
 ---
+import { withBase } from '../lib/url';
 import { t, otherLang, type Lang } from '../i18n';
 interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
 const d = t(lang);
-const base = `/${lang}/`;
+const base = withBase(`/${lang}/`);
 const anchor = (id: string) => (path === '' ? `#${id}` : `${base}#${id}`);
 const other = otherLang(lang);
 ---
 <header class="site-header">
   <div class="container inner">
-    <a class="brand" href={base}><img src="/logo.png" alt={d.meta.siteName} width="1969" height="799" /></a>
+    <a class="brand" href={base}><img src={withBase('/logo.png')} alt={d.meta.siteName} width="1969" height="799" /></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
       <span class="visually-hidden">{d.nav.menu}</span><span class="bar"></span>
     </button>
@@ -18,7 +19,7 @@ const other = otherLang(lang);
       <a href={anchor('rules')}>{d.nav.rules}</a>
       <a href={anchor('team')}>{d.nav.team}</a>
       <a href={anchor('contacts')}>{d.nav.contacts}</a>
-      <a class="lang" href={`/${other}/${path}`} hreflang={other === 'kg' ? 'ky' : 'ru'}>{other.toUpperCase()}</a>
+      <a class="lang" href={withBase(`/${other}/${path}`)} hreflang={other === 'kg' ? 'ky' : 'ru'}>{other.toUpperCase()}</a>
       <a class="btn btn-gold btn-sm" href={`${base}register`}>{d.nav.register}</a>
     </nav>
   </div>

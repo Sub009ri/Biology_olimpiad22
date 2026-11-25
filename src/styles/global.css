@@ -20,7 +20,7 @@ body {
   margin: 0;
   color: var(--ink);
   font: 16px/1.6 var(--font-body);
-  background: url(/ornament/shyrdak.svg), url(/ornament/hex.svg), var(--paper);
+  background: url('../assets/ornament/shyrdak.svg'), url('../assets/ornament/hex.svg'), var(--paper);
 }
 h1, h2, h3 { font-family: var(--font-head); font-weight: 800; line-height: 1.15; color: var(--green); margin: 0 0 0.5em; }
 h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
