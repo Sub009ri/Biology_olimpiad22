@@ -6,7 +6,7 @@
 
 **Architecture:** Astro (static output) без UI-фреймворка. Языконезависимые данные — в `src/data/*.json`, все тексты — в `src/i18n/{ru,kg}.json`. Логика (график, валидация, геометрия спирали ДНК) — чистые TS-функции в `src/lib/` с юнит-тестами Vitest; браузерные скрипты в `src/scripts/` только связывают эти функции с DOM. Форма шлёт JSON на веб-приложение Google Apps Script (`apps-script/Code.gs`).
 
-**Tech Stack:** Node 22, Astro 7, TypeScript (strict), Vitest 5, Google Fonts (Exo 2, Inter), Google Apps Script.
+**Tech Stack:** Node 22, Astro 6, TypeScript (strict), Vitest 5, Google Fonts (Exo 2, Inter), Google Apps Script.
 
 **Spec:** `docs/superpowers/specs/2026-11-26-bio-olympiad-site-design.md`
 
@@ -81,7 +81,7 @@ README.md
 
 - [ ] **Step 2: Установить зависимости**
 
-Run: `npm install astro@7 && npm install -D vitest@5 typescript`
+Run: `npm install astro@6 && npm install -D vitest@5 typescript`
 Expected: устанавливается без ошибок, в `package.json` появляются `dependencies.astro` и `devDependencies.vitest`, `typescript`.
 
 - [ ] **Step 3: Конфиги**
