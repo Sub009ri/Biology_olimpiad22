@@ -1,0 +1,20 @@
+---
+import { t, type Lang } from '../i18n';
+interface Props { n: number; title: string; lang: Lang }
+const { n, title, lang } = Astro.props;
+const d = t(lang);
+---
+<div class="section-title reveal">
+  <p class="specimen">{d.sections.specimen}{n}</p>
+  <h2>{title}</h2>
+</div>
+
+<style>
+  .section-title { margin-bottom: 36px; }
+  .specimen {
+    display: inline-block; margin: 0 0 10px; padding: 4px 12px;
+    border: 1.5px dashed var(--green-2); border-radius: 6px;
+    font: 600 13px/1.4 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-2);
+    background: rgba(255, 255, 255, 0.7); transform: rotate(-1.5deg);
+  }
+</style>

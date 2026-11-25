@@ -1,0 +1,14 @@
+---
+import Tunduk from './Tunduk.astro';
+---
+<div class="ornament reveal" aria-hidden="true">
+  <span class="band"></span>
+  <span class="medallion"><Tunduk size={34} /></span>
+  <span class="band"></span>
+</div>
+
+<style>
+  .ornament { display: flex; align-items: center; gap: 12px; width: min(1120px, 100% - 32px); margin: 0 auto; }
+  .band { flex: 1; height: 28px; background: url(/ornament/kochkor.svg) repeat-x center; }
+  .medallion { color: var(--gold); display: grid; place-items: center; }
+</style>

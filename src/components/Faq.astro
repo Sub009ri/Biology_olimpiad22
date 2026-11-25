@@ -1,0 +1,26 @@
+---
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+---
+<div class="faq">
+  <h3 class="faq-title reveal">{d.sections.faq}</h3>
+  {d.faq.map((item) => (
+    <details class="item reveal">
+      <summary>{item.q}</summary>
+      <p>{item.a}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq { margin-top: 48px; display: grid; gap: 10px; }
+  .faq-title { font-size: 1.5rem; }
+  .item { border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255, 255, 255, 0.6); padding: 0 18px; }
+  summary { cursor: pointer; padding: 16px 28px 16px 0; font-weight: 600; list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 0; top: 12px; font: 800 22px/1 var(--font-head); color: var(--gold); }
+  .item[open] summary::after { content: '−'; }
+  .item p { margin: 0 0 16px; }
+</style>

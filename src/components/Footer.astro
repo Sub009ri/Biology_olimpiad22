@@ -1,0 +1,25 @@
+---
+import { t, type Lang } from '../i18n';
+import Ornament from './Ornament.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+---
+<footer class="site-footer">
+  <Ornament />
+  <div class="container inner">
+    <img src="/logo.png" alt={d.meta.siteName} width="1969" height="799" />
+    <div>
+      <p class="org">{d.footer.organizer}</p>
+      <p class="rights">{d.footer.rights}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding: 24px 0 40px; }
+  .inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 24px; }
+  img { height: 56px; width: auto; mix-blend-mode: multiply; }
+  .org { font-weight: 600; margin: 0 0 4px; }
+  .rights { color: var(--muted); font-size: 14px; margin: 0; }
+</style>

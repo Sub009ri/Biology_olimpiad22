@@ -1,0 +1,144 @@
+---
+import Tunduk from './Tunduk.astro';
+import regions from '../data/regions.json';
+import { GRADES } from '../lib/validate';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const f = d.form;
+const msgs = { ...f.errors, sending: f.sending };
+---
+<div class="register" data-register data-lang={lang} data-msgs={JSON.stringify(msgs)}>
+  <div class="head reveal">
+    <span class="icon"><Tunduk size={56} /></span>
+    <div>
+      <h1>{f.title}</h1>
+      <p>{f.intro}</p>
+    </div>
+  </div>
+
+  <div class="panel card" data-panel="before" hidden>
+    <h2>{f.beforeTitle}</h2>
+    <p>{f.beforeText}</p>
+    <a class="btn" href={`/${lang}/`}>{f.backHome}</a>
+  </div>
+
+  <div class="panel card" data-panel="closed" hidden>
+    <h2>{f.closedTitle}</h2>
+    <p>{f.closedText}</p>
+    <a class="btn" href={`/${lang}/#schedule`}>{f.backHome}</a>
+  </div>
+
+  <div class="panel card success" data-panel="success" hidden>
+    <h2>{f.successTitle}</h2>
+    <p>{f.successBefore} <strong data-success-email></strong> {f.successAfter}</p>
+    <a class="btn" href={`/${lang}/`}>{f.backHome}</a>
+  </div>
+
+  <form class="panel card" data-panel="form" novalidate hidden>
+    <div class="grid">
+      <div class="field">
+        <label for="lastName">{f.lastName} *</label>
+        <input id="lastName" name="lastName" autocomplete="family-name" aria-describedby="lastName-hint" />
+        <p class="hint" id="lastName-hint">{f.nameHint}</p>
+        <p class="error" data-error-for="lastName" hidden></p>
+      </div>
+      <div class="field">
+        <label for="firstName">{f.firstName} *</label>
+        <input id="firstName" name="firstName" autocomplete="given-name" />
+        <p class="error" data-error-for="firstName" hidden></p>
+      </div>
+      <div class="field">
+        <label for="patronymic">{f.patronymic}</label>
+        <input id="patronymic" name="patronymic" autocomplete="additional-name" />
+      </div>
+      <div class="field">
+        <label for="grade">{f.grade} *</label>
+        <select id="grade" name="grade">
+          <option value="">{f.select}</option>
+          {GRADES.map((g) => <option value={g}>{g}</option>)}
+        </select>
+        <p class="error" data-error-for="grade" hidden></p>
+      </div>
+      <div class="field">
+        <label for="region">{f.region} *</label>
+        <select id="region" name="region">
+          <option value="">{f.select}</option>
+          {regions.map((r) => <option value={r.id}>{r[lang]}</option>)}
+        </select>
+        <p class="error" data-error-for="region" hidden></p>
+      </div>
+      <div class="field">
+        <label for="district">{f.district} *</label>
+        <input id="district" name="district" autocomplete="address-level2" />
+        <p class="error" data-error-for="district" hidden></p>
+      </div>
+      <div class="field wide">
+        <label for="school">{f.school} *</label>
+        <input id="school" name="school" aria-describedby="school-hint" />
+        <p class="hint" id="school-hint">{f.schoolHint}</p>
+        <p class="error" data-error-for="school" hidden></p>
+      </div>
+      <div class="field">
+        <label for="email">{f.email} *</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="email-hint" />
+        <p class="hint" id="email-hint">{f.emailHint}</p>
+        <p class="error" data-error-for="email" hidden></p>
+      </div>
+      <div class="field">
+        <label for="phone">{f.phone} *</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+996 555 123 456" aria-describedby="phone-hint" />
+        <p class="hint" id="phone-hint">{f.phoneHint}</p>
+        <p class="error" data-error-for="phone" hidden></p>
+      </div>
+      <div class="field wide">
+        <label for="mentor">{f.mentor}</label>
+        <input id="mentor" name="mentor" />
+      </div>
+      <div class="field wide trap" aria-hidden="true">
+        <label for="website">Website</label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="field wide">
+        <label class="check"><input type="checkbox" name="consent" /> <span>{f.consent}</span></label>
+        <p class="error" data-error-for="consent" hidden></p>
+      </div>
+    </div>
+    <p class="form-error" data-form-error role="alert" hidden></p>
+    <button class="btn btn-gold" type="submit">{f.submit}</button>
+  </form>
+</div>
+
+<script>
+  import '../scripts/register-form';
+</script>
+
+<style>
+  .register { max-width: 820px; margin: 0 auto; }
+  .head { display: flex; gap: 18px; align-items: center; margin-bottom: 28px; }
+  .head p { margin: 0; color: var(--muted); }
+  .icon { color: var(--gold); flex: none; }
+  .panel[hidden] { display: none; }
+  .success { border: 2px solid var(--gold); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; margin-bottom: 20px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .wide { grid-column: 1 / -1; }
+  label { font-weight: 600; }
+  input, select {
+    font: inherit; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
+  }
+  input:focus, select:focus { border-color: var(--green-2); outline: none; box-shadow: 0 0 0 3px rgba(91, 127, 42, 0.2); }
+  [aria-invalid='true'] { border-color: #B3261E; }
+  .hint { margin: 0; font-size: 13px; color: var(--muted); }
+  .error, .form-error { margin: 0; font-size: 14px; color: #B3261E; font-weight: 600; }
+  .form-error { margin-bottom: 14px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; }
+  .check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--green); }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .head { align-items: flex-start; }
+  }
+</style>

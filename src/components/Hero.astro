@@ -1,0 +1,113 @@
+---
+import Tunduk from './Tunduk.astro';
+import schedule from '../data/schedule.json';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const titles = Object.fromEntries(
+  schedule.events.map((e) => [e.id, d.schedule[e.id as keyof typeof d.schedule].title]),
+);
+const R = 70;
+const bars = [-24, 0, 24].map((k) => ({ k, h: Math.sqrt(R * R - k * k).toFixed(2) }));
+---
+<section class="hero" data-lens>
+  <div class="cells" aria-hidden="true">
+    <svg width="100%" height="100%">
+      <defs>
+        <pattern id="hero-cells" width="180" height="180" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="#5B7F2A" stroke-width="1.5">
+            <ellipse cx="40" cy="45" rx="28" ry="22" /><circle cx="46" cy="42" r="8" fill="#5B7F2A" fill-opacity=".35" />
+            <ellipse cx="130" cy="60" rx="20" ry="26" /><circle cx="126" cy="66" r="6" fill="#5B7F2A" fill-opacity=".35" />
+            <ellipse cx="90" cy="135" rx="32" ry="20" /><circle cx="98" cy="132" r="7" fill="#5B7F2A" fill-opacity=".35" />
+            <circle cx="155" cy="150" r="9" />
+            <path d="M155 137v-5M155 163v5M142 150h-5M168 150h5M146 141l-4-4M164 159l4 4M164 141l4-4M146 159l-4 4" />
+            <path d="M8 118c8-6 14 6 22 0s14 6 22 0" />
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="#E9EFD9" />
+      <rect width="100%" height="100%" fill="url(#hero-cells)" />
+    </svg>
+  </div>
+  <div class="lens-ring" aria-hidden="true"><Tunduk size={200} /></div>
+
+  <div class="container inner">
+    <div class="text reveal">
+      <p class="kicker">{d.hero.kicker}</p>
+      <h1>{d.hero.title}</h1>
+      <ul class="tags">{d.hero.tags.map((tag) => <li>{tag}</li>)}</ul>
+
+      <div class="countdown" data-countdown data-events={JSON.stringify(schedule.events)} data-titles={JSON.stringify(titles)} hidden>
+        <Tunduk size={44} class="countdown-icon" />
+        <div>
+          <p class="countdown-label">{d.hero.countdownTo} «<strong data-countdown-title></strong>»</p>
+          <p class="countdown-value">
+            <span data-unit="days">00</span> {d.hero.days}
+            <span data-unit="hours">00</span> {d.hero.hours}
+            <span data-unit="minutes">00</span> {d.hero.minutes}
+            <span data-unit="seconds">00</span> {d.hero.seconds}
+          </p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-gold" href={`/${lang}/register`} data-reg-cta data-before={d.hero.ctaBefore} data-closed={d.hero.ctaClosed}>{d.hero.cta}</a>
+        <a class="btn" href="#schedule">{d.hero.more}</a>
+      </div>
+    </div>
+
+    <div class="emblem draw" aria-hidden="true">
+      <svg viewBox="0 0 300 300" fill="none" stroke="#2F4A12" stroke-linejoin="miter">
+        <path pathLength="1" stroke-width="7" d="M150 12 270 81v138L150 288 30 219V81Z" />
+        <path pathLength="1" stroke-width="3" d="M150 34 251 92v116L150 266 49 208V92Z" />
+        <g transform="translate(150 150)" stroke="#C9971C" stroke-width="3">
+          <circle pathLength="1" r="78" />
+          <circle pathLength="1" r={R} />
+          {bars.map(({ k, h }) => <path pathLength="1" d={`M${-h} ${k}H${h}`} />)}
+          {bars.map(({ k, h }) => <path pathLength="1" d={`M${k} ${-h}V${h}`} />)}
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/countdown';
+  import '../scripts/registration-cta';
+  import '../scripts/lens';
+</script>
+
+<style>
+  .hero { position: relative; overflow: hidden; padding: 72px 0 96px; --lx: 50%; --ly: 50%; }
+  .cells {
+    position: absolute; inset: 0; pointer-events: none;
+    clip-path: circle(0px at var(--lx) var(--ly)); transition: clip-path 0.25s ease;
+  }
+  .hero.lens-on .cells { clip-path: circle(92px at var(--lx) var(--ly)); }
+  .lens-ring {
+    position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; color: var(--gold);
+    transform: translate(calc(var(--lx) - 100px), calc(var(--ly) - 100px));
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .hero.lens-on .lens-ring { opacity: 0.9; }
+  .inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: center; }
+  .kicker { font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-2); font-size: 14px; }
+  .tags { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { border: 1.5px solid var(--green-2); border-radius: 999px; padding: 4px 14px; font-weight: 600; font-size: 14px; background: rgba(255, 255, 255, 0.6); }
+  .countdown { display: flex; gap: 14px; align-items: center; margin: 0 0 28px; padding: 14px 18px; border: 1px dashed var(--green-2); border-radius: var(--radius); background: rgba(255, 255, 255, 0.65); width: fit-content; }
+  .countdown[hidden] { display: none; }
+  .countdown :global(.countdown-icon) { color: var(--gold); flex: none; }
+  .countdown-label { margin: 0; font-size: 14px; color: var(--muted); }
+  .countdown-value { margin: 0; font: 800 22px/1.3 var(--font-head); color: var(--green); }
+  .countdown-value span { font-variant-numeric: tabular-nums; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .emblem svg { width: 100%; max-width: 340px; display: block; margin-inline: auto; }
+
+  @media (max-width: 860px) {
+    .hero { padding: 40px 0 56px; }
+    .inner { grid-template-columns: 1fr; }
+    .emblem { order: -1; }
+    .emblem svg { max-width: 180px; }
+  }
+</style>

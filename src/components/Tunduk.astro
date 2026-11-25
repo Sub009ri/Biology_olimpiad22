@@ -1,0 +1,15 @@
+---
+interface Props { size?: number; class?: string }
+const { size = 48, class: className } = Astro.props;
+const R = 38;
+const bars = [-14, 0, 14].map((k) => {
+  const h = Math.sqrt(R * R - k * k).toFixed(2);
+  return { k, h };
+});
+---
+<svg class={className} width={size} height={size} viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+  <circle r="46" />
+  <circle r={R} />
+  {bars.map(({ k, h }) => <line x1={-h} y1={k} x2={h} y2={k} />)}
+  {bars.map(({ k, h }) => <line x1={k} y1={-h} x2={k} y2={h} />)}
+</svg>

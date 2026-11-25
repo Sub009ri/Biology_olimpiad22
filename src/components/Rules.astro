@@ -1,0 +1,58 @@
+---
+import { existsSync } from 'node:fs';
+import SectionTitle from './SectionTitle.astro';
+import Faq from './Faq.astro';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const hasPdf = existsSync('public/polozhenie.pdf');
+---
+<section id="rules" class="section">
+  <div class="container">
+    <SectionTitle n={2} title={d.sections.rules} lang={lang} />
+
+    <ul class="cards">
+      {d.rules.cards.map((c) => (
+        <li class="card reveal">
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="awards card reveal">
+      <h3>{d.rules.awardsTitle}</h3>
+      <ul>{d.rules.awards.map((a) => <li>{a}</li>)}</ul>
+    </div>
+
+    <details class="full reveal">
+      <summary class="btn">{d.rules.fullToggle}</summary>
+      <div class="full-body card">
+        {d.rules.full.map((s) => (
+          <section>
+            <h3>{s.title}</h3>
+            {s.items.map((i) => <p>{i}</p>)}
+          </section>
+        ))}
+      </div>
+    </details>
+    {hasPdf && <a class="btn pdf" href="/polozhenie.pdf" download>{d.rules.pdf}</a>}
+
+    <Faq lang={lang} />
+  </div>
+</section>
+
+<style>
+  .cards { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .cards .card { position: relative; background: rgba(255, 255, 255, 0.6) url(/ornament/curl.svg) no-repeat right 10px top 10px; }
+  .cards p { margin: 0; }
+  .awards { border: 2px solid var(--gold); margin-bottom: 24px; }
+  .awards ul { margin: 0; padding-left: 20px; }
+  .awards li + li { margin-top: 6px; }
+  .full summary { list-style: none; }
+  .full summary::-webkit-details-marker { display: none; }
+  .full-body { margin-top: 16px; }
+  .full-body section + section { margin-top: 18px; }
+  .pdf { margin-top: 12px; }
+</style>

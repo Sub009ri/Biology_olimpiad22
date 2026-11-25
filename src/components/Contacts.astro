@@ -1,0 +1,40 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import contacts from '../data/contacts.json';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const c = contacts as Record<'email' | 'phone' | 'telegram' | 'instagram' | 'journal', string | null>;
+const items = [
+  c.email && { label: d.contacts.email, text: c.email, href: `mailto:${c.email}` },
+  c.phone && { label: d.contacts.phone, text: c.phone, href: `https://wa.me/${c.phone.replace(/\D/g, '')}` },
+  c.telegram && { label: d.contacts.telegram, text: c.telegram, href: `https://t.me/${c.telegram.replace(/^@/, '')}` },
+  c.instagram && { label: d.contacts.instagram, text: c.instagram, href: `https://instagram.com/${c.instagram.replace(/^@/, '')}` },
+  c.journal && { label: d.contacts.journal, text: c.journal.replace(/^https?:\/\//, ''), href: c.journal },
+].filter(Boolean) as { label: string; text: string; href: string }[];
+---
+<section id="contacts" class="section">
+  <div class="container">
+    <SectionTitle n={4} title={d.sections.contacts} lang={lang} />
+    {items.length > 0 ? (
+      <ul class="list">
+        {items.map((i) => (
+          <li class="card reveal">
+            <p class="label">{i.label}</p>
+            <a href={i.href} target={i.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{i.text}</a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="soon card reveal">{d.contacts.soon}</p>
+    )}
+  </div>
+</section>
+
+<style>
+  .list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .label { margin: 0 0 4px; color: var(--muted); font-size: 14px; }
+  .list a { font-weight: 700; word-break: break-word; }
+  .soon { margin: 0; }
+</style>

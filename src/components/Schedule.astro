@@ -1,0 +1,57 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import Tunduk from './Tunduk.astro';
+import schedule from '../data/schedule.json';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const items = schedule.events.map((e) => ({ ...e, text: d.schedule[e.id as keyof typeof d.schedule] }));
+---
+<section id="schedule" class="section">
+  <div class="container">
+    <SectionTitle n={1} title={d.sections.schedule} lang={lang} />
+    <div class="helix-wrap">
+      <svg class="helix" data-helix aria-hidden="true"></svg>
+      <ol class="events" data-schedule data-events={JSON.stringify(schedule.events)}>
+        {items.map((e) => (
+          <li class="event reveal" data-event-id={e.id}>
+            <span class="marker"><Tunduk size={30} /></span>
+            <div class="card">
+              <p class="date">{e.text.date}</p>
+              <h3>{e.text.title}</h3>
+              <p class="desc">{e.text.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/schedule-section';
+</script>
+
+<style>
+  .helix-wrap { --hw: 84px; --gap: 28px; position: relative; }
+  .helix { position: absolute; left: 0; top: 0; bottom: 0; width: var(--hw); height: 100%; }
+  .helix :global(.strand) { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+  .helix :global(.strand.back) { stroke: var(--green-2); }
+  .helix :global(.rung) { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 3 4; }
+  .events { list-style: none; margin: 0; padding: 0 0 0 calc(var(--hw) + var(--gap)); display: grid; gap: 22px; }
+  .event { position: relative; }
+  .marker {
+    position: absolute; top: 18px; left: calc(-1 * (var(--gap) + var(--hw) / 2) - 15px);
+    color: var(--green); background: var(--paper); border-radius: 50%; display: grid; place-items: center;
+  }
+  .date { margin: 0 0 4px; font-weight: 700; color: var(--green-2); }
+  .desc { margin: 0; }
+  .event[data-state='past'] { opacity: 0.55; }
+  .event[data-state='current'] .card { border: 2px solid var(--gold); box-shadow: 0 6px 24px rgba(201, 151, 28, 0.18); }
+  .event[data-state='current'] .marker { color: var(--gold); }
+
+  @media (max-width: 600px) {
+    .helix-wrap { --hw: 52px; --gap: 16px; }
+  }
+</style>

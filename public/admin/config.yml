@@ -1,0 +1,256 @@
+# Админка сайта олимпиады (Sveltia CMS). Документация: https://github.com/sveltia/sveltia-cms
+# Каждое сохранение = коммит в GitHub; хостинг сам пересобирает сайт за 1–2 минуты.
+backend:
+  name: github
+  repo: OWNER/bio-olympiad-kg # ← заменить на свой репозиторий (см. README, раздел «Админка»)
+  branch: main
+  commit_messages:
+    update: "content: {{collection}} / {{slug}}"
+
+media_folder: public/team
+public_folder: /team
+
+collections:
+  - name: data
+    label: Данные
+    files:
+      - name: schedule
+        label: График (даты и время, Бишкек)
+        file: src/data/schedule.json
+        format: json
+        fields:
+          - name: events
+            label: События
+            hint: "Событие «registration» задаёт окно регистрации. Тексты событий — в разделе «Тексты»."
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            summary: "{{fields.id}}"
+            fields:
+              - { name: id, label: "Код события (не менять)", widget: string, readonly: true }
+              - { name: start, label: Начало, widget: datetime }
+              - { name: end, label: Конец, widget: datetime }
+
+      - name: team
+        label: Команда
+        file: src/data/team.json
+        format: json
+        fields:
+          - name: org
+            label: Оргкомитет
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: "Ф.И.О.", widget: string }
+              - name: role
+                label: Роль
+                widget: select
+                options:
+                  - { label: Председатель оргкомитета, value: chairOrg }
+                  - { label: Заместитель председателя, value: deputy }
+                  - { label: Ответственный секретарь, value: secretary }
+                  - { label: Координатор по IT и платформе, value: it }
+              - { name: photo, label: "Фото (по желанию)", widget: image, required: false }
+          - name: jury
+            label: Жюри
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: "Ф.И.О.", widget: string }
+              - name: role
+                label: Роль
+                widget: select
+                options:
+                  - { label: Председатель жюри, value: juryChair }
+                  - { label: Эксперт по общей биологии, value: expertGeneral }
+                  - { label: Эксперт по анатомии и физиологии, value: expertAnatomy }
+                  - { label: Эксперт по генетике и экологии, value: expertGenetics }
+              - { name: photo, label: "Фото (по желанию)", widget: image, required: false }
+
+      - name: contacts
+        label: Контакты
+        file: src/data/contacts.json
+        format: json
+        fields:
+          - { name: email, label: E-mail, widget: string, required: false }
+          - { name: phone, label: "Телефон / WhatsApp (+996…)", widget: string, required: false }
+          - { name: telegram, label: "Telegram (@имя)", widget: string, required: false }
+          - { name: instagram, label: "Instagram (@имя)", widget: string, required: false }
+          - { name: journal, label: "Сайт журнала YMJ (https://…)", widget: string, required: false }
+
+  - name: texts
+    label: Тексты
+    files:
+      - name: ru
+        label: Русский
+        file: src/i18n/ru.json
+        format: json
+        fields: &text_fields
+          - name: meta
+            label: Сайт (название, описание для поиска)
+            widget: object
+            fields:
+              - { name: siteName, label: Название, widget: string }
+              - { name: description, label: Описание, widget: text }
+          - name: nav
+            label: Меню
+            widget: object
+            fields:
+              - { name: schedule, label: График, widget: string }
+              - { name: rules, label: Положение, widget: string }
+              - { name: team, label: Команда, widget: string }
+              - { name: contacts, label: Контакты, widget: string }
+              - { name: register, label: Кнопка регистрации, widget: string }
+              - { name: menu, label: "Меню (для мобильных)", widget: string }
+          - name: hero
+            label: Первый экран
+            widget: object
+            fields:
+              - { name: kicker, label: Надзаголовок, widget: string }
+              - { name: title, label: Заголовок, widget: string }
+              - { name: tags, label: Метки, widget: list, field: { name: tag, label: Метка, widget: string } }
+              - { name: countdownTo, label: "Текст «До события»", widget: string }
+              - { name: days, label: Дни, widget: string }
+              - { name: hours, label: Часы, widget: string }
+              - { name: minutes, label: Минуты, widget: string }
+              - { name: seconds, label: Секунды, widget: string }
+              - { name: cta, label: Кнопка регистрации, widget: string }
+              - { name: ctaBefore, label: "Кнопка до открытия регистрации", widget: string }
+              - { name: ctaClosed, label: "Кнопка после закрытия", widget: string }
+              - { name: more, label: Вторая кнопка, widget: string }
+          - name: sections
+            label: Заголовки разделов
+            widget: object
+            fields:
+              - { name: specimen, label: "Подпись «Препарат №»", widget: string }
+              - { name: schedule, label: График, widget: string }
+              - { name: rules, label: Положение, widget: string }
+              - { name: faq, label: FAQ, widget: string }
+              - { name: team, label: Команда, widget: string }
+              - { name: contacts, label: Контакты, widget: string }
+          - name: schedule
+            label: Тексты событий графика
+            widget: object
+            fields:
+              - &event_text { name: registration, label: Регистрация, widget: object, fields: [{ name: title, label: Название, widget: string }, { name: date, label: "Дата (как показать)", widget: string }, { name: desc, label: Описание, widget: text }] }
+              - { <<: *event_text, name: instructions, label: Публикация инструкций }
+              - { <<: *event_text, name: stage1, label: I этап }
+              - { <<: *event_text, name: stage1Results, label: Итоги I этапа }
+              - { <<: *event_text, name: stage1Summary, label: Подведение итогов I этапа }
+              - { <<: *event_text, name: stage2, label: II этап (финал) }
+          - name: rules
+            label: Положение и правила
+            widget: object
+            fields:
+              - name: cards
+                label: Карточки правил
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Заголовок, widget: string }
+                  - { name: text, label: Текст, widget: text }
+              - { name: awardsTitle, label: Заголовок награждения, widget: string }
+              - { name: awards, label: Пункты награждения, widget: list, field: { name: item, label: Пункт, widget: text } }
+              - { name: fullToggle, label: "Кнопка «Положение полностью»", widget: string }
+              - { name: pdf, label: "Кнопка PDF", widget: string }
+              - name: full
+                label: Полный текст положения
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Раздел, widget: string }
+                  - { name: items, label: Пункты, widget: list, field: { name: item, label: Пункт, widget: text } }
+          - name: faq
+            label: Частые вопросы
+            widget: list
+            summary: "{{fields.q}}"
+            fields:
+              - { name: q, label: Вопрос, widget: string }
+              - { name: a, label: Ответ, widget: text }
+          - name: team
+            label: Команда (подписи)
+            widget: object
+            fields:
+              - { name: orgTitle, label: Заголовок оргкомитета, widget: string }
+              - { name: orgDesc, label: Описание оргкомитета, widget: text }
+              - { name: juryTitle, label: Заголовок жюри, widget: string }
+              - { name: juryDesc, label: Описание жюри, widget: text }
+              - name: roles
+                label: Роли
+                widget: object
+                fields:
+                  - &role_text { name: chairOrg, label: Председатель оргкомитета, widget: object, fields: [{ name: title, label: Роль, widget: string }, { name: detail, label: "Место работы / статус", widget: string, required: false }] }
+                  - { <<: *role_text, name: deputy, label: Заместитель председателя }
+                  - { <<: *role_text, name: secretary, label: Ответственный секретарь }
+                  - { <<: *role_text, name: it, label: Координатор по IT }
+                  - { <<: *role_text, name: juryChair, label: Председатель жюри }
+                  - { <<: *role_text, name: expertGeneral, label: Эксперт по общей биологии }
+                  - { <<: *role_text, name: expertAnatomy, label: Эксперт по анатомии и физиологии }
+                  - { <<: *role_text, name: expertGenetics, label: Эксперт по генетике и экологии }
+          - name: contacts
+            label: Контакты (подписи)
+            widget: object
+            fields:
+              - { name: email, label: E-mail, widget: string }
+              - { name: phone, label: Телефон, widget: string }
+              - { name: telegram, label: Telegram, widget: string }
+              - { name: instagram, label: Instagram, widget: string }
+              - { name: journal, label: Журнал, widget: string }
+              - { name: soon, label: "Текст, пока контактов нет", widget: text }
+          - name: footer
+            label: Подвал
+            widget: object
+            fields:
+              - { name: organizer, label: Организатор, widget: string }
+              - { name: rights, label: Копирайт, widget: string }
+          - name: form
+            label: Форма регистрации
+            widget: object
+            fields:
+              - { name: title, label: Заголовок, widget: string }
+              - { name: intro, label: Вступление, widget: text }
+              - { name: lastName, label: Фамилия, widget: string }
+              - { name: firstName, label: Имя, widget: string }
+              - { name: patronymic, label: Отчество, widget: string }
+              - { name: nameHint, label: Подсказка к ФИО, widget: string }
+              - { name: grade, label: Класс, widget: string }
+              - { name: region, label: Область, widget: string }
+              - { name: district, label: Город / район, widget: string }
+              - { name: school, label: Школа, widget: string }
+              - { name: schoolHint, label: Подсказка к школе, widget: string }
+              - { name: email, label: E-mail, widget: string }
+              - { name: emailHint, label: Подсказка к e-mail, widget: string }
+              - { name: phone, label: Телефон, widget: string }
+              - { name: phoneHint, label: Подсказка к телефону, widget: string }
+              - { name: mentor, label: Наставник, widget: string }
+              - { name: select, label: "«Выберите»", widget: string }
+              - { name: consent, label: Согласие, widget: text }
+              - { name: submit, label: Кнопка отправки, widget: string }
+              - { name: sending, label: "Текст «Отправляем…»", widget: string }
+              - { name: successTitle, label: Успех — заголовок, widget: string }
+              - { name: successBefore, label: "Успех — текст до e-mail", widget: string }
+              - { name: successAfter, label: "Успех — текст после e-mail", widget: text }
+              - { name: beforeTitle, label: До открытия — заголовок, widget: string }
+              - { name: beforeText, label: До открытия — текст, widget: text }
+              - { name: closedTitle, label: После закрытия — заголовок, widget: string }
+              - { name: closedText, label: После закрытия — текст, widget: text }
+              - { name: backHome, label: Кнопка «На главную», widget: string }
+              - name: errors
+                label: Сообщения об ошибках
+                widget: object
+                fields:
+                  - { name: required, label: Пустое поле, widget: string }
+                  - { name: email, label: Неверный e-mail, widget: string }
+                  - { name: phone, label: Неверный телефон, widget: string }
+                  - { name: choice, label: Не выбран вариант, widget: string }
+                  - { name: consent, label: Нет согласия, widget: string }
+                  - { name: duplicate, label: E-mail уже зарегистрирован, widget: string }
+                  - { name: closed, label: Регистрация закрыта, widget: string }
+                  - { name: invalid, label: Ошибка в данных, widget: string }
+                  - { name: network, label: Ошибка сети, widget: text }
+      - name: kg
+        label: Кыргызча
+        file: src/i18n/kg.json
+        format: json
+        fields: *text_fields

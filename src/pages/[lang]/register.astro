@@ -1,0 +1,16 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RegisterForm from '../../components/RegisterForm.astro';
+import { langs, t, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+---
+<Layout lang={lang} path="register" title={d.form.title}>
+  <section class="section">
+    <div class="container"><RegisterForm lang={lang} /></div>
+  </section>
+</Layout>
