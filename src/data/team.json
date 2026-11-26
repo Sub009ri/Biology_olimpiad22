@@ -1,14 +1,46 @@
 {
   "org": [
-    { "name": "Абдирашитов Адилет Омурбекович", "role": "chairOrg", "photo": null },
-    { "name": "Лочинбеков Абдулборий", "role": "deputy", "photo": null },
-    { "name": "Алимов Алманбет", "role": "secretary", "photo": null },
-    { "name": "Урустамбеков Барсбек", "role": "it", "photo": null }
+    {
+      "name": "Абдирашитов Адилет Омурбекович",
+      "role": "chairOrg",
+      "photo": "/team/Code_Generated_Image (2).png"
+    },
+    {
+      "name": "Лочинбеков Абдулборий",
+      "role": "deputy",
+      "photo": null
+    },
+    {
+      "name": "Алимов Алманбет",
+      "role": "secretary",
+      "photo": "/team/WhatsApp Image 2026-10-05 at 13.02.01.jpeg"
+    },
+    {
+      "name": "Урустамбеков Барсбек",
+      "role": "it",
+      "photo": null
+    }
   ],
   "jury": [
-    { "name": "Жолдошева Гульнур Хаметовна", "role": "juryChair", "photo": null },
-    { "name": "Абдирашитов Адилет", "role": "expertGeneral", "photo": null },
-    { "name": "Лочинбеков Абдулборий", "role": "expertAnatomy", "photo": null },
-    { "name": "Бектаяр Амиркан", "role": "expertGenetics", "photo": null }
+    {
+      "name": "Жолдошева Гульнур Хаметовна",
+      "role": "juryChair",
+      "photo": null
+    },
+    {
+      "name": "Абдирашитов Адилет",
+      "role": "expertGeneral",
+      "photo": "/team/Code_Generated_Image (2).png"
+    },
+    {
+      "name": "Лочинбеков Абдулборий",
+      "role": "expertAnatomy",
+      "photo": null
+    },
+    {
+      "name": "Бектаяр Амиркан",
+      "role": "expertGenetics",
+      "photo": null
+    }
   ]
 }
