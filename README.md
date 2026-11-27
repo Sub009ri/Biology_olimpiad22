@@ -2,8 +2,10 @@
 
 Astro, статический сайт, RU/KG/EN.
 
-- Сайт: https://sub009ri.github.io/bio-olympiad-kg/
-- Админка: https://sub009ri.github.io/bio-olympiad-kg/admin/ (вход «Войти с помощью токена доступа»)
+**Вариант 2** (настоящие фото, стебель-график, кайма-шырдак). Вариант 1 — репозиторий `Sub009ri/bio-olympiad-kg`.
+
+- Сайт: https://sub009ri.github.io/Biology_olimpiad22/
+- Админка: https://sub009ri.github.io/Biology_olimpiad22/admin/ (вход «Войти с помощью токена доступа»)
 - Публикация: GitHub Actions → GitHub Pages при каждом коммите в `main` (`.github/workflows/deploy.yml`).
 
 ## Команды
@@ -39,9 +41,9 @@ GitHub Pages, автоматически. URL Apps Script задаётся в р
 
 Для работы на опубликованном сайте один раз настроить:
 
-1. (Уже сделано) Репозиторий `Sub009ri/bio-olympiad-kg`, публикация через GitHub Pages.
+1. (Уже сделано) Репозиторий `Sub009ri/Biology_olimpiad22`, публикация через GitHub Pages.
 2. Создать токен: GitHub → Settings → Developer settings → Fine-grained tokens → доступ только к этому репозиторию, право **Contents: Read and write**.
-3. Открыть https://sub009ri.github.io/bio-olympiad-kg/admin/ → «Войти с помощью токена доступа» → вставить токен. Кнопка «Войти через GitHub» без отдельного OAuth-сервера не работает — используйте токен.
+3. Открыть https://sub009ri.github.io/Biology_olimpiad22/admin/ → «Войти с помощью токена доступа» → вставить токен. Кнопка «Войти через GitHub» без отдельного OAuth-сервера не работает — используйте токен.
 
 Дать доступ другому редактору — добавить его в collaborators репозитория, он создаёт свой токен.
 

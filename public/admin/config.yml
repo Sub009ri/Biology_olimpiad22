@@ -2,7 +2,7 @@
 # Каждое сохранение = коммит в GitHub; хостинг сам пересобирает сайт за 1–2 минуты.
 backend:
   name: github
-  repo: Sub009ri/bio-olympiad-kg
+  repo: Sub009ri/Biology_olimpiad22
   branch: main
   commit_messages:
     update: "content: {{collection}} / {{slug}}"
