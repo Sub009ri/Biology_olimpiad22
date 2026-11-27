@@ -12,11 +12,6 @@ export function t(lang: Lang): Dict {
   return dicts[lang];
 }
 
-/** Languages to offer in the switcher (all except the current one). */
-export function otherLangs(lang: Lang): Lang[] {
-  return langs.filter((l) => l !== lang);
-}
-
 export function htmlLang(lang: Lang): 'ru' | 'ky' | 'en' {
   return lang === 'kg' ? 'ky' : lang;
 }

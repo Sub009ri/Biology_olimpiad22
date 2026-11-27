@@ -58,7 +58,19 @@ img { max-width: 100%; height: auto; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
+/* Page change animation (cross-document View Transitions: Chrome, Edge, Safari 18.2+). */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root) { animation: page-out 0.3s ease both; }
+::view-transition-new(root) { animation: page-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+::view-transition-group(lang-pill) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.34, 1.45, 0.5, 1); }
+@keyframes page-out { to { opacity: 0; transform: translateY(-10px) scale(0.99); filter: blur(3px); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(14px) scale(0.99); filter: blur(3px); } }
+/* Fallback for browsers without View Transitions. */
+html.leaving main, html.leaving .site-footer { opacity: 0; transform: translateY(-10px); transition: opacity 0.3s ease, transform 0.3s ease; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

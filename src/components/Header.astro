@@ -1,6 +1,6 @@
 ---
 import { withBase } from '../lib/url';
-import { t, otherLangs, htmlLang, type Lang } from '../i18n';
+import { t, langs, htmlLang, type Lang } from '../i18n';
 interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
 const d = t(lang);
@@ -18,11 +18,19 @@ const anchor = (id: string) => (path === '' ? `#${id}` : `${base}#${id}`);
       <a href={anchor('rules')}>{d.nav.rules}</a>
       <a href={anchor('team')}>{d.nav.team}</a>
       <a href={anchor('contacts')}>{d.nav.contacts}</a>
-      <span class="langs">
-        {otherLangs(lang).map((l) => (
-          <a class="lang" href={withBase(`/${l}/${path}`)} hreflang={htmlLang(l)} lang={htmlLang(l)}>{l.toUpperCase()}</a>
+      <div class="lang-switch" data-lang-switch style={`--i: ${langs.indexOf(lang)}`}>
+        <span class="lang-pill" aria-hidden="true"></span>
+        {langs.map((l) => (
+          <a
+            class:list={['lang', { active: l === lang }]}
+            href={withBase(`/${l}/${path}`)}
+            hreflang={htmlLang(l)}
+            lang={htmlLang(l)}
+            aria-current={l === lang ? 'true' : undefined}
+            data-index={langs.indexOf(l)}
+          >{l.toUpperCase()}</a>
         ))}
-      </span>
+      </div>
       <a class="btn btn-gold btn-sm" href={`${base}register`}>{d.nav.register}</a>
     </nav>
   </div>
@@ -39,8 +47,26 @@ const anchor = (id: string) => (path === '' ? `#${id}` : `${base}#${id}`);
   .nav { display: flex; align-items: center; gap: 22px; }
   .nav a:not(.btn) { text-decoration: none; font-weight: 600; color: var(--ink); }
   .nav a:not(.btn):hover { color: var(--green-2); }
-  .langs { display: flex; gap: 6px; }
-  .lang { border: 1.5px solid var(--green); border-radius: 8px; padding: 4px 10px; font-size: 14px; }
+  .lang-switch {
+    --w: 42px;
+    position: relative; display: grid; grid-template-columns: repeat(3, var(--w));
+    padding: 3px; border: 1.5px solid var(--green); border-radius: 999px; background: rgba(255, 255, 255, 0.6);
+  }
+  .lang-pill {
+    position: absolute; top: 3px; bottom: 3px; left: 3px; width: var(--w);
+    border-radius: 999px; background: var(--green);
+    box-shadow: 0 0 0 2px var(--gold) inset;
+    transform: translateX(calc(var(--i) * var(--w)));
+    transition: transform 0.45s cubic-bezier(0.34, 1.45, 0.5, 1);
+    view-transition-name: lang-pill;
+  }
+  .nav a.lang {
+    position: relative; z-index: 1; display: block; padding: 6px 0; text-align: center;
+    font: 700 13px/1 var(--font-body); letter-spacing: 0.04em; color: var(--green);
+    border: 0; transition: color 0.3s ease;
+  }
+  .nav a.lang:hover { color: var(--green-2); }
+  .nav a.lang.active, .nav a.lang.active:hover { color: var(--paper); }
   .burger { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; position: relative; }
   .bar, .bar::before, .bar::after {
     position: absolute; left: 10px; width: 24px; height: 2px; background: var(--green); content: '';
@@ -59,7 +85,7 @@ const anchor = (id: string) => (path === '' ? `#${id}` : `${base}#${id}`);
     }
     .nav.open { display: flex; }
     .nav a:not(.btn) { padding: 12px 0; border-bottom: 1px solid var(--line); }
-    .nav .langs { margin: 12px 0; }
-    .nav .lang { border-bottom: 1.5px solid var(--green); }
+    .nav .lang-switch { align-self: flex-start; margin: 14px 0; --w: 56px; }
+    .nav a.lang { padding: 9px 0; border-bottom: 0; }
   }
 </style>
