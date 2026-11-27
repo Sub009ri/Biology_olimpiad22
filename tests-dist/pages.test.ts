@@ -1,4 +1,4 @@
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const BASE = (process.env.BASE_PATH ?? '').replace(/\/$/, '');
@@ -58,5 +58,13 @@ describe.each(LANGS)('/%s/ pages', (lang) => {
       expect(build).toBeTruthy();
       expect(build).toBe(version.build);
     });
+  });
+});
+
+describe('emblem line-drawing CSS', () => {
+  it('uses dash values longer than any emblem path (no reliance on pathLength scaling)', () => {
+    const css = readdirSync('dist/_astro').filter((f) => f.endsWith('.css')).map((f) => readFileSync(`dist/_astro/${f}`, 'utf-8')).join('\n');
+    expect(css).toMatch(/stroke-dasharray:\s*2000/);
+    expect(css).not.toMatch(/stroke-dasharray:\s*1[;}]/);
   });
 });
