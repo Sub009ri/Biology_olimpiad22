@@ -1,6 +1,5 @@
 ---
 import SectionTitle from './SectionTitle.astro';
-import Tunduk from './Tunduk.astro';
 import schedule from '../data/schedule.json';
 import { t, type Lang } from '../i18n';
 import { sortEvents } from '../lib/schedule';
@@ -16,14 +15,14 @@ const items = sortEvents(schedule.events).map((e, i, all) => ({
 <section id="schedule" class="section">
   <div class="container">
     <SectionTitle n={1} title={d.sections.schedule} lang={lang} />
-    <div class="helix-wrap">
-      <svg class="helix" data-helix aria-hidden="true"></svg>
+    <div class="timeline">
+      <span class="spine" aria-hidden="true"></span>
       <ol class="events" data-schedule data-events={JSON.stringify(schedule.events)}>
         {items.map((e) => (
           <>
           {e.groupTitle && <li class="group-head reveal"><h3>{e.groupTitle}</h3></li>}
           <li class="event reveal" data-event-id={e.id}>
-            <span class="marker"><Tunduk size={30} /></span>
+            <span class="marker" aria-hidden="true"></span>
             <div class="card">
               <p class="date">{e.text.date}</p>
               <h3>{e.text.title}</h3>
@@ -42,11 +41,13 @@ const items = sortEvents(schedule.events).map((e, i, all) => ({
 </script>
 
 <style>
-  .helix-wrap { --hw: 84px; --gap: 28px; position: relative; }
-  .helix { position: absolute; left: 0; top: 0; bottom: 0; width: var(--hw); height: 100%; }
-  .helix :global(.strand) { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
-  .helix :global(.strand.back) { stroke: var(--green-2); }
-  .helix :global(.rung) { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 3 4; }
+  /* Timeline spine: a vertical felt strip in the style of a shyrdak border. */
+  .timeline { --hw: 30px; --gap: 30px; position: relative; }
+  .spine {
+    position: absolute; left: 0; top: 0; bottom: 0; width: var(--hw);
+    background: url('../assets/ornament/shyrdak-border-v.svg') repeat-y center top / var(--hw) auto;
+    border-radius: 6px; box-shadow: 2px 0 0 rgba(30, 42, 18, 0.15), inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+  }
   .events { list-style: none; margin: 0; padding: 0 0 0 calc(var(--hw) + var(--gap)); display: grid; gap: 22px; }
   .event { position: relative; }
   .group-head { margin-top: 18px; }
@@ -55,17 +56,20 @@ const items = sortEvents(schedule.events).map((e, i, all) => ({
     display: inline-block; margin: 0; padding: 6px 14px; border-radius: 8px;
     background: var(--green); color: var(--paper); font-size: 1rem;
   }
+  /* Rhombus marker on the strip, like the gold diamonds between the ram horns. */
   .marker {
-    position: absolute; top: 18px; left: calc(-1 * (var(--gap) + var(--hw) / 2) - 15px);
-    color: var(--green); background: var(--paper); border-radius: 50%; display: grid; place-items: center;
+    position: absolute; top: 22px; left: calc(-1 * (var(--gap) + var(--hw) / 2) - 11px);
+    width: 22px; height: 22px; transform: rotate(45deg);
+    background: var(--paper); border: 3px solid var(--green); box-shadow: 0 0 0 2px var(--paper);
   }
   .date { margin: 0 0 4px; font-weight: 700; color: var(--green-2); }
   .desc { margin: 0; }
   .event[data-state='past'] { opacity: 0.55; }
   .event[data-state='current'] .card { border: 2px solid var(--gold); box-shadow: 0 6px 24px rgba(201, 151, 28, 0.18); }
-  .event[data-state='current'] .marker { color: var(--gold); }
+  .event[data-state='current'] .marker { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 2px var(--paper), 0 0 0 5px rgba(201, 151, 28, 0.35); }
+  .event[data-state='past'] .marker { background: var(--green); }
 
   @media (max-width: 600px) {
-    .helix-wrap { --hw: 52px; --gap: 16px; }
+    .timeline { --hw: 24px; --gap: 20px; }
   }
 </style>

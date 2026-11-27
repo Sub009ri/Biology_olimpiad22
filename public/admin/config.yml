@@ -224,22 +224,6 @@ collections:
             fields:
               - { name: tundukAlt, label: "Описание фото тундука (для незрячих)", widget: string }
               - { name: tundukLabel, label: Подпись под тундуком, widget: string }
-          - name: gallery
-            label: Галерея «Под микроскопом»
-            widget: object
-            fields:
-              - { name: title, label: Заголовок, widget: string }
-              - { name: note, label: Подзаголовок, widget: text }
-              - name: items
-                label: "Подписи к 4 снимкам (по порядку: элодея, диатомеи, митоз, лук)"
-                widget: list
-                allow_add: false
-                allow_remove: false
-                allow_reorder: false
-                summary: "{{fields.label}}"
-                fields:
-                  - { name: label, label: "Этикетка «Препарат»", widget: string }
-                  - { name: caption, label: Описание, widget: text }
           - name: credits
             label: Страница «Фотографии»
             widget: object

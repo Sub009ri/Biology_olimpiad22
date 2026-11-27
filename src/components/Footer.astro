@@ -7,7 +7,6 @@ const { lang } = Astro.props;
 const d = t(lang);
 ---
 <footer class="site-footer">
-  <div class="shyrdak" aria-hidden="true" style={`background-image: url('${withBase('/photos/shyrdak.webp')}')`}></div>
   <Ornament />
   <div class="container inner">
     <img src={withBase('/logo.png')} alt={d.meta.siteName} width="1969" height="799" />
@@ -20,11 +19,6 @@ const d = t(lang);
 
 <style>
   .site-footer { padding: 0 0 40px; }
-  .shyrdak {
-    height: 130px; margin-bottom: 20px; background-size: cover; background-position: center;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%);
-    mask-image: linear-gradient(to bottom, transparent, #000 45%);
-  }
   .rights a { color: var(--muted); }
   .inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 24px; }
   img { height: 56px; width: auto; mix-blend-mode: multiply; }

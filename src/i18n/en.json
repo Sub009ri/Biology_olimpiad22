@@ -120,28 +120,6 @@
       "desc": "Winners and prize-winners are honoured at an official ceremony."
     }
   },
-  "gallery": {
-    "title": "Under the microscope",
-    "note": "Real photographs — the kind of things participants will study and recognise in the tasks.",
-    "items": [
-      {
-        "label": "Specimen: Elodea leaf, ×400",
-        "caption": "Chloroplasts — the green photosynthesis “factories” in every cell."
-      },
-      {
-        "label": "Specimen: diatoms",
-        "caption": "Single-celled algae in silica shells — every shape is unique."
-      },
-      {
-        "label": "Specimen: onion root tip",
-        "caption": "Cells at different stages of mitosis: you can see the chromosomes dividing."
-      },
-      {
-        "label": "Specimen: onion skin, ×40",
-        "caption": "A school-lab classic: the walls of plant cells."
-      }
-    ]
-  },
   "rules": {
     "cards": [
       {

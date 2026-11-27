@@ -16,48 +16,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "files": [
-      "elodea",
-      "elodea-sq"
-    ]
-  },
-  {
-    "title": "Diatoms through the microscope.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg",
-    "author": "Prof. Gordon T. Taylor, Stony Brook University",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "files": [
-      "diatoms"
-    ]
-  },
-  {
-    "title": "Mitosis in Onion Root - various stages (Metaphase and Telophase).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Mitosis_in_Onion_Root_-_various_stages_(Metaphase_and_Telophase).jpg",
-    "author": "Natalierussell77",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "files": [
-      "mitosis"
-    ]
-  },
-  {
-    "title": "Onion Epidermis Cells W.M. 40x - 132.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Onion_Epidermis_Cells_W.M._40x_-_132.jpg",
-    "author": "loganrickert",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "files": [
-      "onion"
-    ]
-  },
-  {
-    "title": "Shyrdak on floor.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Shyrdak_on_floor.jpg",
-    "author": "Firespeaker",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "files": [
-      "shyrdak"
+      "elodea"
     ]
   }
 ]
