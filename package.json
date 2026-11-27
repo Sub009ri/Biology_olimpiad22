@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:dist": "vitest run --config vitest.dist.config.ts"
   },
   "dependencies": {
     "astro": "^6.4.8"
