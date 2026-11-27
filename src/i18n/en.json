@@ -1,0 +1,329 @@
+{
+  "meta": {
+    "siteName": "All-Kyrgyzstan Biology Olympiad",
+    "description": "The All-Kyrgyzstan Online Biology Olympiad for students in grades 7–11: two free online rounds and an in-person final in Osh. Registration, schedule, regulations and team."
+  },
+  "nav": {
+    "schedule": "Schedule",
+    "rules": "Regulations",
+    "team": "Team",
+    "contacts": "Contacts",
+    "register": "Register",
+    "menu": "Menu"
+  },
+  "hero": {
+    "kicker": "Young Medical Journal · 2026–2027",
+    "title": "All-Kyrgyzstan Online Biology Olympiad",
+    "tags": [
+      "Online + in-person final in Osh",
+      "Grades 7–11",
+      "Rounds I and II are free",
+      "January–March 2027"
+    ],
+    "countdownTo": "Until",
+    "days": "d",
+    "hours": "h",
+    "minutes": "min",
+    "seconds": "s",
+    "cta": "Register",
+    "ctaBefore": "Registration opens on 15 December",
+    "ctaClosed": "Registration is closed",
+    "more": "See the schedule"
+  },
+  "sections": {
+    "specimen": "Specimen No. ",
+    "schedule": "Olympiad schedule",
+    "rules": "Regulations and rules",
+    "faq": "Frequently asked questions",
+    "team": "Our team",
+    "contacts": "Contacts"
+  },
+  "scheduleGroups": {
+    "prep": "Preparation",
+    "stage1": "Round I — qualifying (online, free)",
+    "stage2": "Round II — semi-final (online, free)",
+    "stage3": "Round III — final (in person, Alymbek Datka Lyceum, Osh)"
+  },
+  "schedule": {
+    "registration": {
+      "title": "Participant registration",
+      "date": "15 December 2026 – 6 January 2027",
+      "desc": "Fill in the online form on this website."
+    },
+    "instructions": {
+      "title": "Instructions published",
+      "date": "8 January 2027",
+      "desc": "Access details for the testing system are sent out and connections are checked."
+    },
+    "stage1": {
+      "title": "Round I: exam (theory)",
+      "date": "10 January 2027, 10:00–18:00",
+      "desc": "A 45-minute online test that can be started at any time within the window."
+    },
+    "stage1Prelim": {
+      "title": "Round I: preliminary results",
+      "date": "18 January 2027",
+      "desc": "Initial Round I results are published."
+    },
+    "stage1Appeals": {
+      "title": "Round I: appeals",
+      "date": "18–20 January 2027",
+      "desc": "Appeals are accepted for 2 calendar days."
+    },
+    "stage1Final": {
+      "title": "Round I: final results",
+      "date": "20 January 2027",
+      "desc": "Approved lists of participants advancing to Round II are published."
+    },
+    "stage2": {
+      "title": "Round II: exam (theory)",
+      "date": "15 February 2027, 10:00–15:00",
+      "desc": "Solving complex problems and advanced case studies."
+    },
+    "stage2Prelim": {
+      "title": "Round II: preliminary results",
+      "date": "18 February 2027",
+      "desc": "Initial Round II scores are published."
+    },
+    "stage2Appeals": {
+      "title": "Round II: appeals",
+      "date": "18–19 February 2027, 10:00–15:00",
+      "desc": "Appeals are accepted under the regulations (1 day)."
+    },
+    "stage2Final": {
+      "title": "Round II: final results",
+      "date": "20 February 2027",
+      "desc": "The olympiad finalists are announced."
+    },
+    "finalCheckin": {
+      "title": "Final: on-site registration",
+      "date": "27 March 2027, 08:00–08:30",
+      "desc": "Original documents are submitted and participants are registered."
+    },
+    "finalExam": {
+      "title": "Final: exam",
+      "date": "27 March 2027, 10:00–14:00",
+      "desc": "Theoretical and practical exam."
+    },
+    "finalAppeals": {
+      "title": "Final: appeals and results",
+      "date": "28 March 2027, 08:00–16:00",
+      "desc": "The appeals committee meets and the results are finalised."
+    },
+    "ceremony": {
+      "title": "Award ceremony",
+      "date": "29 March 2027, during the day",
+      "desc": "Winners and prize-winners are honoured at an official ceremony."
+    }
+  },
+  "rules": {
+    "cards": [
+      {
+        "title": "Who can take part",
+        "text": "Students in grades 7, 8, 9, 10 and 11 at schools in the Kyrgyz Republic."
+      },
+      {
+        "title": "Cost",
+        "text": "Rounds I and II are free. Round III finalists pay an organizational fee of 1,000 som after the list of finalists is announced."
+      },
+      {
+        "title": "One e-mail — one participant",
+        "text": "Only one participant can be registered per e-mail address."
+      },
+      {
+        "title": "What you need",
+        "text": "A device with a stable internet connection: a computer, laptop, tablet or smartphone."
+      },
+      {
+        "title": "In-person final in Osh",
+        "text": "Round III takes place on 27–29 March 2027 at the Alymbek Datka Lyceum (Osh). Bring original documents for registration."
+      },
+      {
+        "title": "Fair play",
+        "text": "Study materials, hints, other means of communication and help from other people are prohibited. The platform records switching between browser tabs and windows."
+      }
+    ],
+    "awardsTitle": "Awards",
+    "awards": [
+      "Winners and prize-winners are determined by the final score ranking, separately for each grade (grades 7–11).",
+      "Participants who take 1st, 2nd and 3rd place receive electronic diplomas of the I, II and III degree.",
+      "All participants who pass the qualifying round receive a certificate of participation.",
+      "The award ceremony takes place on 29 March 2027 in Osh."
+    ],
+    "fullToggle": "Full regulations",
+    "pdf": "Download PDF",
+    "full": [
+      {
+        "title": "1. General provisions",
+        "items": [
+          "1.1. These Regulations set out how the All-Kyrgyzstan Online Biology Olympiad (the Olympiad) is organised, held, supported methodologically and how its results are determined.",
+          "1.2. The Olympiad is organised by the organizing committee of the academic initiative and the editorial board of the scientific journal Young Medical Journal (YMJ), led by Editor-in-Chief Adilet Omurbekovich Abdirashitov.",
+          "1.3. The Olympiad is held for students in grades 7, 8, 9, 10 and 11 of general education institutions of the Kyrgyz Republic.",
+          "1.4. Participation in Rounds I and II of the Olympiad is voluntary, open and free; participants of Round III (the in-person final) pay an organizational fee."
+        ]
+      },
+      {
+        "title": "2. Aims and objectives of the Olympiad",
+        "items": [
+          "2.1. To identify and develop students' creative abilities and their interest in research in biology and biomedical disciplines.",
+          "2.2. To create conditions for supporting gifted children from all regions of the Kyrgyz Republic.",
+          "2.3. To support students' career guidance towards the natural sciences, biotechnology and medicine."
+        ]
+      },
+      {
+        "title": "3. Procedure and timeline",
+        "items": [
+          "3.1. The Olympiad is held in three rounds: two remote (online) rounds and an in-person final.",
+          "Round I (qualifying, online): a test on basic and advanced topics of the school biology curriculum.",
+          "Round II (semi-final, online): solving complex problems and advanced case studies.",
+          "Round III (final, in person): a theoretical and practical exam at the Alymbek Datka Lyceum (Osh).",
+          "3.2. The Olympiad takes place in January–March 2027.",
+          "3.3. The exact schedule and technical rules for each round are published on the Olympiad's official resources no later than 14 calendar days before the first round begins."
+        ]
+      },
+      {
+        "title": "4. Organizing committee and scientific and methodological council",
+        "items": [
+          "4.1. An Organizing Committee is formed to manage the preparation and running of the Olympiad.",
+          "4.2. The Organizing Committee is headed by its Chair, Adilet Omurbekovich Abdirashitov.",
+          "4.3. Preparing and assessing the Olympiad tasks and reviewing participants' appeals is the responsibility of the Scientific and Methodological Council (the Olympiad Jury)."
+        ]
+      },
+      {
+        "title": "5. Results and awards",
+        "items": [
+          "5.1. Winners and prize-winners of the Olympiad are determined by the final score ranking, separately for each grade (grades 7–11).",
+          "5.2. Participants who take 1st, 2nd and 3rd place receive electronic Diplomas of the I, II and III degree.",
+          "5.3. All participants who pass the qualifying round receive Certificates of participation."
+        ]
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "How much does it cost to take part?",
+      "a": "Rounds I and II are free. Round III finalists pay an organizational fee of 1,000 som (no more than 1,200 som), which covers printed materials, the finalist kit, diplomas and medals, a coffee break and organising the final. Payment is made after the list of finalists is announced."
+    },
+    {
+      "q": "Who can take part?",
+      "a": "Students in grades 7–11 at any school in the Kyrgyz Republic."
+    },
+    {
+      "q": "How does Round I work?",
+      "a": "It is a 45-minute online test. On 10 January 2027 you can start it at any time between 10:00 and 18:00."
+    },
+    {
+      "q": "When will I get access to the test?",
+      "a": "On 8 January 2027, by e-mail to the address you gave when registering."
+    },
+    {
+      "q": "What do I need to take part?",
+      "a": "A device with a stable internet connection: a computer, laptop, tablet or smartphone."
+    },
+    {
+      "q": "Can two people register with one e-mail?",
+      "a": "No. Only one participant can be registered per e-mail address."
+    },
+    {
+      "q": "Can I appeal my result?",
+      "a": "Yes: after Round I on 18–20 January, after Round II on 18–19 February (10:00–15:00), and at the final on 28 March."
+    },
+    {
+      "q": "When and where is the final?",
+      "a": "On 27–29 March 2027, in person, at the Alymbek Datka Lyceum (Osh). Finalists are announced on 20 February based on the Round II results."
+    },
+    {
+      "q": "What should I bring to the final?",
+      "a": "Your original documents: they are checked at on-site registration on 27 March from 08:00 to 08:30."
+    },
+    {
+      "q": "What do participants receive?",
+      "a": "Winners and prize-winners receive diplomas of the I, II and III degree; everyone who passes the qualifying round receives a certificate of participation. The award ceremony is on 29 March in Osh."
+    }
+  ],
+  "team": {
+    "orgTitle": "Organizing committee",
+    "orgDesc": "The olympiad is run by school students — winners and prize-winners of past subject olympiads (a peer-to-peer model) — under the scientific and methodological guidance of expert teachers.",
+    "juryTitle": "Jury",
+    "juryDesc": "Designs and checks the tasks; all materials are verified by experienced teachers.",
+    "roles": {
+      "chairOrg": {
+        "title": "Chair of the Organizing Committee",
+        "detail": "Senior-category teacher, Editor-in-Chief of YMJ. Overall leadership and mentoring of the team"
+      },
+      "deputy": {
+        "title": "Deputy Chair",
+        "detail": "Prize-winner and participant of subject olympiads. Participant coordination, anatomy and physiology case studies"
+      },
+      "secretary": {
+        "title": "Executive Secretary",
+        "detail": "School student leader. Documents, enquiries, contact with schools"
+      },
+      "it": {
+        "title": "Olympiad IT Coordinator",
+        "detail": "Testing platform, proctoring, personal data protection"
+      },
+      "juryChair": {
+        "title": "Chair of the Jury, scientific and methodological supervisor",
+        "detail": "Expert of the highest qualification category"
+      },
+      "juryMember": {
+        "title": "Jury member",
+        "detail": "School biology expert: genetics and ecology problems"
+      }
+    }
+  },
+  "contacts": {
+    "email": "E-mail",
+    "phone": "Phone / WhatsApp",
+    "telegram": "Telegram",
+    "instagram": "Instagram",
+    "journal": "YMJ journal",
+    "soon": "The organizing committee's contacts will appear here soon."
+  },
+  "footer": {
+    "organizer": "Organised by Young Medical Journal (YMJ)",
+    "rights": "© 2026 All-Kyrgyzstan Biology Olympiad"
+  },
+  "form": {
+    "title": "Participant registration",
+    "intro": "Each participant registers themselves, with their own e-mail. It takes a couple of minutes.",
+    "lastName": "Last name",
+    "firstName": "First name",
+    "patronymic": "Patronymic (if any)",
+    "nameHint": "In full, exactly as in your identity document",
+    "grade": "Grade",
+    "region": "Region / city",
+    "district": "Town / district",
+    "school": "School",
+    "schoolHint": "Full name, e.g. \"School-Gymnasium No. 5\"",
+    "email": "E-mail",
+    "emailHint": "Test access details will be sent here on 8 January",
+    "phone": "Phone (WhatsApp)",
+    "phoneHint": "+996 and 9 digits",
+    "mentor": "Full name of your biology teacher / mentor (optional)",
+    "select": "Choose",
+    "consent": "I (or my parent / legal guardian) agree to the processing of personal data for participation in the olympiad",
+    "submit": "Submit registration",
+    "sending": "Sending…",
+    "successTitle": "Registration received!",
+    "successBefore": "On 8 January 2027, access details for the testing system will be sent to",
+    "successAfter": "— Round I takes place on 10 January, 10:00–18:00.",
+    "beforeTitle": "Registration opens soon",
+    "beforeText": "Registration opens on 15 December 2026 and runs until 6 January 2027.",
+    "closedTitle": "Registration is closed",
+    "closedText": "Registration ended on 6 January 2027. Follow the olympiad schedule for updates.",
+    "backHome": "Back to home",
+    "errors": {
+      "required": "Please fill in this field",
+      "email": "Please check the e-mail address",
+      "phone": "Use the format +996 and 9 digits",
+      "choice": "Please choose an option from the list",
+      "consent": "Consent to data processing is required",
+      "duplicate": "This e-mail is already registered. One e-mail — one participant.",
+      "closed": "Registration is currently closed.",
+      "invalid": "Please check the form fields and try again.",
+      "network": "We couldn't send your registration. Check your internet connection and try again, or contact the organizing committee."
+    }
+  }
+}

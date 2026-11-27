@@ -1,6 +1,6 @@
 # Сайт Всекыргызстанской онлайн-олимпиады по биологии
 
-Astro, статический сайт, RU/KG.
+Astro, статический сайт, RU/KG/EN.
 
 - Сайт: https://sub009ri.github.io/bio-olympiad-kg/
 - Админка: https://sub009ri.github.io/bio-olympiad-kg/admin/ (вход «Войти с помощью токена доступа»)

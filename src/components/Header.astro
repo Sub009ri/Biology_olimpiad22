@@ -1,12 +1,11 @@
 ---
 import { withBase } from '../lib/url';
-import { t, otherLang, type Lang } from '../i18n';
+import { t, otherLangs, htmlLang, type Lang } from '../i18n';
 interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
 const d = t(lang);
 const base = withBase(`/${lang}/`);
 const anchor = (id: string) => (path === '' ? `#${id}` : `${base}#${id}`);
-const other = otherLang(lang);
 ---
 <header class="site-header">
   <div class="container inner">
@@ -19,7 +18,11 @@ const other = otherLang(lang);
       <a href={anchor('rules')}>{d.nav.rules}</a>
       <a href={anchor('team')}>{d.nav.team}</a>
       <a href={anchor('contacts')}>{d.nav.contacts}</a>
-      <a class="lang" href={withBase(`/${other}/${path}`)} hreflang={other === 'kg' ? 'ky' : 'ru'}>{other.toUpperCase()}</a>
+      <span class="langs">
+        {otherLangs(lang).map((l) => (
+          <a class="lang" href={withBase(`/${l}/${path}`)} hreflang={htmlLang(l)} lang={htmlLang(l)}>{l.toUpperCase()}</a>
+        ))}
+      </span>
       <a class="btn btn-gold btn-sm" href={`${base}register`}>{d.nav.register}</a>
     </nav>
   </div>
@@ -36,6 +39,7 @@ const other = otherLang(lang);
   .nav { display: flex; align-items: center; gap: 22px; }
   .nav a:not(.btn) { text-decoration: none; font-weight: 600; color: var(--ink); }
   .nav a:not(.btn):hover { color: var(--green-2); }
+  .langs { display: flex; gap: 6px; }
   .lang { border: 1.5px solid var(--green); border-radius: 8px; padding: 4px 10px; font-size: 14px; }
   .burger { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; position: relative; }
   .bar, .bar::before, .bar::after {
@@ -55,6 +59,7 @@ const other = otherLang(lang);
     }
     .nav.open { display: flex; }
     .nav a:not(.btn) { padding: 12px 0; border-bottom: 1px solid var(--line); }
-    .nav .lang { align-self: flex-start; margin: 12px 0; border-bottom: 1.5px solid var(--green); }
+    .nav .langs { margin: 12px 0; }
+    .nav .lang { border-bottom: 1.5px solid var(--green); }
   }
 </style>

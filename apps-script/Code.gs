@@ -50,7 +50,7 @@ function doPost(e) {
     }
     sheet.appendRow([
       now, str(d.lastName), str(d.firstName), str(d.patronymic), str(d.grade), REGIONS[str(d.region)],
-      str(d.district), str(d.school), email, phone, str(d.mentor), str(d.lang) === 'kg' ? 'KG' : 'RU',
+      str(d.district), str(d.school), email, phone, str(d.mentor), ['ru', 'kg', 'en'].indexOf(str(d.lang)) !== -1 ? str(d.lang).toUpperCase() : 'RU',
     ].map(safe));
   } finally {
     lock.releaseLock();

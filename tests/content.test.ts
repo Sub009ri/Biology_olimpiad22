@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import ru from '../src/i18n/ru.json';
 import kg from '../src/i18n/kg.json';
+import en from '../src/i18n/en.json';
 import schedule from '../src/data/schedule.json';
 import team from '../src/data/team.json';
 import regions from '../src/data/regions.json';
@@ -14,8 +15,9 @@ function shape(v: unknown): unknown {
 }
 
 describe('i18n', () => {
-  it('kg has exactly the same structure as ru', () => {
+  it('kg and en have exactly the same structure as ru', () => {
     expect(shape(kg)).toEqual(shape(ru));
+    expect(shape(en)).toEqual(shape(ru));
   });
   it('every schedule event has texts', () => {
     for (const e of schedule.events) {
@@ -42,6 +44,7 @@ describe('regions', () => {
     for (const r of regions) {
       expect(r.ru.length).toBeGreaterThan(0);
       expect(r.kg.length).toBeGreaterThan(0);
+      expect(r.en.length).toBeGreaterThan(0);
     }
   });
 });

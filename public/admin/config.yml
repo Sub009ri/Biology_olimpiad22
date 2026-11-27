@@ -267,3 +267,8 @@ collections:
         file: src/i18n/kg.json
         format: json
         fields: *text_fields
+      - name: en
+        label: English
+        file: src/i18n/en.json
+        format: json
+        fields: *text_fields
