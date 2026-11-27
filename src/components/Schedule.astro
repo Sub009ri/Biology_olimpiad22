@@ -3,10 +3,15 @@ import SectionTitle from './SectionTitle.astro';
 import Tunduk from './Tunduk.astro';
 import schedule from '../data/schedule.json';
 import { t, type Lang } from '../i18n';
+import { sortEvents } from '../lib/schedule';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
-const items = schedule.events.map((e) => ({ ...e, text: d.schedule[e.id as keyof typeof d.schedule] }));
+const items = sortEvents(schedule.events).map((e, i, all) => ({
+  ...e,
+  text: d.schedule[e.id as keyof typeof d.schedule],
+  groupTitle: i === 0 || all[i - 1].group !== e.group ? d.scheduleGroups[e.group as keyof typeof d.scheduleGroups] : null,
+}));
 ---
 <section id="schedule" class="section">
   <div class="container">
@@ -15,6 +20,8 @@ const items = schedule.events.map((e) => ({ ...e, text: d.schedule[e.id as keyof
       <svg class="helix" data-helix aria-hidden="true"></svg>
       <ol class="events" data-schedule data-events={JSON.stringify(schedule.events)}>
         {items.map((e) => (
+          <>
+          {e.groupTitle && <li class="group-head reveal"><h3>{e.groupTitle}</h3></li>}
           <li class="event reveal" data-event-id={e.id}>
             <span class="marker"><Tunduk size={30} /></span>
             <div class="card">
@@ -23,6 +30,7 @@ const items = schedule.events.map((e) => ({ ...e, text: d.schedule[e.id as keyof
               <p class="desc">{e.text.desc}</p>
             </div>
           </li>
+          </>
         ))}
       </ol>
     </div>
@@ -41,6 +49,12 @@ const items = schedule.events.map((e) => ({ ...e, text: d.schedule[e.id as keyof
   .helix :global(.rung) { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 3 4; }
   .events { list-style: none; margin: 0; padding: 0 0 0 calc(var(--hw) + var(--gap)); display: grid; gap: 22px; }
   .event { position: relative; }
+  .group-head { margin-top: 18px; }
+  .group-head:first-child { margin-top: 0; }
+  .group-head h3 {
+    display: inline-block; margin: 0; padding: 6px 14px; border-radius: 8px;
+    background: var(--green); color: var(--paper); font-size: 1rem;
+  }
   .marker {
     position: absolute; top: 18px; left: calc(-1 * (var(--gap) + var(--hw) / 2) - 15px);
     color: var(--green); background: var(--paper); border-radius: 50%; display: grid; place-items: center;

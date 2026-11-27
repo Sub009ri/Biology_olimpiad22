@@ -1,7 +1,7 @@
 const SHEET_NAME = 'Участники';
 // Окно регистрации. Переопределяется свойствами скрипта OPEN / CLOSE (ISO, например 2026-12-15T00:00:00+06:00).
 const DEFAULT_OPEN = '2026-12-15T00:00:00+06:00';
-const DEFAULT_CLOSE = '2027-01-10T23:59:59+06:00';
+const DEFAULT_CLOSE = '2027-01-06T23:59:59+06:00';
 const GRADES = ['7', '8', '9', '10', '11'];
 const REGIONS = {
   'bishkek': 'г. Бишкек', 'osh-city': 'г. Ош', 'batken': 'Баткенская область',

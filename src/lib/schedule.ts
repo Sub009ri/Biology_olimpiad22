@@ -2,6 +2,12 @@ export interface ScheduleEvent {
   id: string;
   start: string;
   end: string;
+  group?: string;
+}
+
+/** Copy of events ordered by start time (CMS edits may leave them unordered). */
+export function sortEvents<T extends ScheduleEvent>(events: T[]): T[] {
+  return [...events].sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
 }
 
 export type EventState = 'past' | 'current' | 'upcoming';
@@ -11,7 +17,7 @@ export function eventStates(events: ScheduleEvent[], now: Date): Record<string, 
   const out: Record<string, EventState> = {};
   const t = now.getTime();
   let currentAssigned = false;
-  for (const e of events) {
+  for (const e of sortEvents(events)) {
     if (Date.parse(e.end) < t) {
       out[e.id] = 'past';
     } else if (!currentAssigned) {
@@ -26,7 +32,7 @@ export function eventStates(events: ScheduleEvent[], now: Date): Record<string, 
 
 export function nextEvent(events: ScheduleEvent[], now: Date): ScheduleEvent | null {
   const t = now.getTime();
-  return events.find((e) => Date.parse(e.start) > t) ?? null;
+  return sortEvents(events).find((e) => Date.parse(e.start) > t) ?? null;
 }
 
 export function registrationWindow(events: ScheduleEvent[]): { open: string; close: string } {

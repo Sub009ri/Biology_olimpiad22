@@ -29,8 +29,9 @@ collections:
             summary: "{{fields.id}}"
             fields:
               - { name: id, label: "Код события (не менять)", widget: string, readonly: true }
-              - { name: start, label: Начало, widget: datetime }
-              - { name: end, label: Конец, widget: datetime }
+              - { name: group, label: "Этап (не менять)", widget: string, readonly: true }
+              - { name: start, label: "Начало (время Бишкека)", widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ" }
+              - { name: end, label: "Конец (время Бишкека)", widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ" }
 
       - name: team
         label: Команда
@@ -50,7 +51,7 @@ collections:
                   - { label: Председатель оргкомитета, value: chairOrg }
                   - { label: Заместитель председателя, value: deputy }
                   - { label: Ответственный секретарь, value: secretary }
-                  - { label: Координатор по IT и платформе, value: it }
+                  - { label: IT-координатор олимпиады, value: it }
               - { name: photo, label: "Фото (по желанию)", widget: image, required: false }
           - name: jury
             label: Жюри
@@ -63,9 +64,7 @@ collections:
                 widget: select
                 options:
                   - { label: Председатель жюри, value: juryChair }
-                  - { label: Эксперт по общей биологии, value: expertGeneral }
-                  - { label: Эксперт по анатомии и физиологии, value: expertAnatomy }
-                  - { label: Эксперт по генетике и экологии, value: expertGenetics }
+                  - { label: Член жюри, value: juryMember }
               - { name: photo, label: "Фото (по желанию)", widget: image, required: false }
 
       - name: contacts
@@ -129,16 +128,32 @@ collections:
               - { name: faq, label: FAQ, widget: string }
               - { name: team, label: Команда, widget: string }
               - { name: contacts, label: Контакты, widget: string }
+          - name: scheduleGroups
+            label: Заголовки этапов в графике
+            widget: object
+            fields:
+              - { name: prep, label: Подготовительный этап, widget: string }
+              - { name: stage1, label: I этап, widget: string }
+              - { name: stage2, label: II этап, widget: string }
+              - { name: stage3, label: III этап (финал), widget: string }
           - name: schedule
             label: Тексты событий графика
             widget: object
             fields:
-              - &event_text { name: registration, label: Регистрация, widget: object, fields: [{ name: title, label: Название, widget: string }, { name: date, label: "Дата (как показать)", widget: string }, { name: desc, label: Описание, widget: text }] }
-              - { <<: *event_text, name: instructions, label: Публикация инструкций }
-              - { <<: *event_text, name: stage1, label: I этап }
-              - { <<: *event_text, name: stage1Results, label: Итоги I этапа }
-              - { <<: *event_text, name: stage1Summary, label: Подведение итогов I этапа }
-              - { <<: *event_text, name: stage2, label: II этап (финал) }
+              - &event_text { name: registration, label: "Регистрация", widget: object, fields: [{ name: title, label: Название, widget: string }, { name: date, label: "Дата (как показать)", widget: string }, { name: desc, label: Описание, widget: text }] }
+              - { <<: *event_text, name: instructions, label: "Публикация инструкций" }
+              - { <<: *event_text, name: stage1, label: "I этап: экзамен" }
+              - { <<: *event_text, name: stage1Prelim, label: "I этап: предварительные итоги" }
+              - { <<: *event_text, name: stage1Appeals, label: "I этап: апелляции" }
+              - { <<: *event_text, name: stage1Final, label: "I этап: окончательные итоги" }
+              - { <<: *event_text, name: stage2, label: "II этап: экзамен" }
+              - { <<: *event_text, name: stage2Prelim, label: "II этап: предварительные итоги" }
+              - { <<: *event_text, name: stage2Appeals, label: "II этап: апелляции" }
+              - { <<: *event_text, name: stage2Final, label: "II этап: окончательные итоги" }
+              - { <<: *event_text, name: finalCheckin, label: "Финал: регистрация" }
+              - { <<: *event_text, name: finalExam, label: "Финал: экзамен" }
+              - { <<: *event_text, name: finalAppeals, label: "Финал: апелляции и итоги" }
+              - { <<: *event_text, name: ceremony, label: "Церемония награждения" }
           - name: rules
             label: Положение и правила
             widget: object
@@ -183,11 +198,9 @@ collections:
                   - &role_text { name: chairOrg, label: Председатель оргкомитета, widget: object, fields: [{ name: title, label: Роль, widget: string }, { name: detail, label: "Место работы / статус", widget: string, required: false }] }
                   - { <<: *role_text, name: deputy, label: Заместитель председателя }
                   - { <<: *role_text, name: secretary, label: Ответственный секретарь }
-                  - { <<: *role_text, name: it, label: Координатор по IT }
+                  - { <<: *role_text, name: it, label: IT-координатор }
                   - { <<: *role_text, name: juryChair, label: Председатель жюри }
-                  - { <<: *role_text, name: expertGeneral, label: Эксперт по общей биологии }
-                  - { <<: *role_text, name: expertAnatomy, label: Эксперт по анатомии и физиологии }
-                  - { <<: *role_text, name: expertGenetics, label: Эксперт по генетике и экологии }
+                  - { <<: *role_text, name: juryMember, label: Член жюри }
           - name: contacts
             label: Контакты (подписи)
             widget: object

@@ -28,18 +28,8 @@
       "photo": null
     },
     {
-      "name": "Абдирашитов Адилет",
-      "role": "expertGeneral",
-      "photo": "/team/Code_Generated_Image (2).png"
-    },
-    {
-      "name": "Лочинбеков Абдулборий",
-      "role": "expertAnatomy",
-      "photo": null
-    },
-    {
       "name": "Ыктыяр Амирхан",
-      "role": "expertGenetics",
+      "role": "juryMember",
       "photo": null
     }
   ]

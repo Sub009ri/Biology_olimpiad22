@@ -23,6 +23,12 @@ describe('i18n', () => {
       expect(kg.schedule).toHaveProperty(e.id);
     }
   });
+  it('every schedule group has a title', () => {
+    for (const e of schedule.events) {
+      expect(ru.scheduleGroups).toHaveProperty(e.group);
+      expect(kg.scheduleGroups).toHaveProperty(e.group);
+    }
+  });
   it('every team role has texts', () => {
     for (const m of [...team.org, ...team.jury]) {
       expect(ru.team.roles).toHaveProperty(m.role);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  eventStates, nextEvent, registrationStatus, registrationWindow, splitDuration, type ScheduleEvent,
+  eventStates, nextEvent, registrationStatus, registrationWindow, sortEvents, splitDuration, type ScheduleEvent,
 } from '../src/lib/schedule';
 import schedule from '../src/data/schedule.json';
 
@@ -23,6 +23,17 @@ describe('eventStates', () => {
   });
   it('marks all past after the last event', () => {
     expect(eventStates(events, at('2027-03-01T00:00:00+06:00'))).toEqual({ a: 'past', b: 'past', c: 'past' });
+  });
+});
+
+describe('unordered input', () => {
+  const shuffled = [events[2], events[0], events[1]];
+  it('sortEvents orders by start', () => {
+    expect(sortEvents(shuffled).map((e) => e.id)).toEqual(['a', 'b', 'c']);
+  });
+  it('eventStates and nextEvent do not depend on input order', () => {
+    expect(eventStates(shuffled, at('2027-01-05T12:00:00+06:00'))).toEqual({ a: 'past', b: 'current', c: 'upcoming' });
+    expect(nextEvent(shuffled, at('2026-12-01T00:00:00+06:00'))?.id).toBe('a');
   });
 });
 
@@ -70,16 +81,15 @@ describe('splitDuration', () => {
 });
 
 describe('schedule.json', () => {
-  it('has events sorted by start, each ending after it starts', () => {
-    const ev = schedule.events;
-    for (let i = 0; i < ev.length; i++) {
-      expect(Date.parse(ev[i].end)).toBeGreaterThanOrEqual(Date.parse(ev[i].start));
-      if (i > 0) expect(Date.parse(ev[i].start)).toBeGreaterThan(Date.parse(ev[i - 1].start));
+  it('has valid dates, each event ending after it starts', () => {
+    for (const e of schedule.events) {
+      expect(Number.isNaN(Date.parse(e.start))).toBe(false);
+      expect(Date.parse(e.end)).toBeGreaterThanOrEqual(Date.parse(e.start));
     }
   });
   it('has a registration event with the window from the regulations', () => {
     const w = registrationWindow(schedule.events);
     expect(Date.parse(w.open)).toBe(Date.parse('2026-12-15T00:00:00+06:00'));
-    expect(Date.parse(w.close)).toBe(Date.parse('2027-01-10T23:59:59+06:00'));
+    expect(Date.parse(w.close)).toBe(Date.parse('2027-01-06T23:59:59+06:00'));
   });
 });
