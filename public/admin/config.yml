@@ -217,6 +217,41 @@ collections:
             fields:
               - { name: organizer, label: Организатор, widget: string }
               - { name: rights, label: Копирайт, widget: string }
+              - { name: credits, label: "Ссылка «Фото: авторы»", widget: string }
+          - name: photos
+            label: Подписи к фото на первом экране
+            widget: object
+            fields:
+              - { name: tundukAlt, label: "Описание фото тундука (для незрячих)", widget: string }
+              - { name: tundukLabel, label: Подпись под тундуком, widget: string }
+          - name: gallery
+            label: Галерея «Под микроскопом»
+            widget: object
+            fields:
+              - { name: title, label: Заголовок, widget: string }
+              - { name: note, label: Подзаголовок, widget: text }
+              - name: items
+                label: "Подписи к 4 снимкам (по порядку: элодея, диатомеи, митоз, лук)"
+                widget: list
+                allow_add: false
+                allow_remove: false
+                allow_reorder: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { name: label, label: "Этикетка «Препарат»", widget: string }
+                  - { name: caption, label: Описание, widget: text }
+          - name: credits
+            label: Страница «Фотографии»
+            widget: object
+            fields:
+              - { name: title, label: Заголовок, widget: string }
+              - { name: intro, label: Вступление, widget: text }
+              - { name: author, label: "«Автор»", widget: string }
+              - { name: license, label: "«Лицензия»", widget: string }
+              - { name: source, label: "«Источник»", widget: string }
+              - { name: publicDomain, label: "«Общественное достояние»", widget: string }
+              - { name: changes, label: Примечание об изменениях, widget: text }
+              - { name: back, label: "Кнопка «На главную»", widget: string }
           - name: form
             label: Форма регистрации
             widget: object

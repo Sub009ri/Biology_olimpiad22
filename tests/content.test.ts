@@ -48,3 +48,25 @@ describe('regions', () => {
     }
   });
 });
+
+describe('photos', () => {
+  it('every photo used on the site exists and has credits', async () => {
+    const { existsSync } = await import('node:fs');
+    const photos = (await import('../src/data/photos.json')).default as { files: string[]; author: string; license: string; page: string }[];
+    const used = photos.flatMap((p) => p.files);
+    for (const f of ['tunduk', 'elodea', 'elodea-sq', 'diatoms', 'mitosis', 'onion', 'shyrdak']) {
+      expect(used).toContain(f);
+      expect(existsSync(`public/photos/${f}.webp`)).toBe(true);
+    }
+    for (const p of photos) {
+      expect(p.author.length).toBeGreaterThan(0);
+      expect(p.license.length).toBeGreaterThan(0);
+      expect(p.page).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+    }
+  });
+  it('gallery has a caption for each of the 4 micrographs in every language', () => {
+    expect(ru.gallery.items).toHaveLength(4);
+    expect(kg.gallery.items).toHaveLength(4);
+    expect(en.gallery.items).toHaveLength(4);
+  });
+});

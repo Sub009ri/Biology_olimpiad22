@@ -1,0 +1,47 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import photos from '../../data/photos.json';
+import { withBase } from '../../lib/url';
+import { langs, t, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+---
+<Layout lang={lang} path="credits" title={d.credits.title}>
+  <section class="section">
+    <div class="container">
+      <h1>{d.credits.title}</h1>
+      <p>{d.credits.intro}</p>
+      <ul class="list">
+        {photos.map((p) => (
+          <li class="card">
+            <img src={withBase(`/photos/${p.files[0]}.webp`)} alt="" width="96" height="96" loading="lazy" />
+            <div>
+              <p class="title"><a href={p.page} target="_blank" rel="noopener">{p.title.replace(/\.(jpe?g|png|tif)$/i, '')}</a></p>
+              <p><strong>{d.credits.author}:</strong> {p.author}</p>
+              <p>
+                <strong>{d.credits.license}:</strong>{' '}
+                {p.licenseUrl ? <a href={p.licenseUrl} target="_blank" rel="noopener license">{p.license}</a> : (p.license === 'Public domain' ? d.credits.publicDomain : p.license)}
+              </p>
+              <p><strong>{d.credits.source}:</strong> <a href={p.page} target="_blank" rel="noopener">Wikimedia Commons</a></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="note">{d.credits.changes}</p>
+      <a class="btn" href={withBase(`/${lang}/`)}>{d.credits.back}</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .list { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 14px; }
+  .card { display: flex; gap: 16px; align-items: flex-start; }
+  .card img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; flex: none; }
+  .card p { margin: 0 0 4px; font-size: 15px; overflow-wrap: anywhere; }
+  .title { font-weight: 700; }
+  .note { color: var(--muted); }
+</style>

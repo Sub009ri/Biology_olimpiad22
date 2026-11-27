@@ -9,27 +9,10 @@ const d = t(lang);
 const titles = Object.fromEntries(
   schedule.events.map((e) => [e.id, d.schedule[e.id as keyof typeof d.schedule].title]),
 );
-const R = 70;
-const bars = [-24, 0, 24].map((k) => ({ k, h: Math.sqrt(R * R - k * k).toFixed(2) }));
 ---
 <section class="hero" data-lens>
   <div class="cells" aria-hidden="true">
-    <svg width="100%" height="100%">
-      <defs>
-        <pattern id="hero-cells" width="180" height="180" patternUnits="userSpaceOnUse">
-          <g fill="none" stroke="#5B7F2A" stroke-width="1.5">
-            <ellipse cx="40" cy="45" rx="28" ry="22" /><circle cx="46" cy="42" r="8" fill="#5B7F2A" fill-opacity=".35" />
-            <ellipse cx="130" cy="60" rx="20" ry="26" /><circle cx="126" cy="66" r="6" fill="#5B7F2A" fill-opacity=".35" />
-            <ellipse cx="90" cy="135" rx="32" ry="20" /><circle cx="98" cy="132" r="7" fill="#5B7F2A" fill-opacity=".35" />
-            <circle cx="155" cy="150" r="9" />
-            <path d="M155 137v-5M155 163v5M142 150h-5M168 150h5M146 141l-4-4M164 159l4 4M164 141l4-4M146 159l-4 4" />
-            <path d="M8 118c8-6 14 6 22 0s14 6 22 0" />
-          </g>
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="#E9EFD9" />
-      <rect width="100%" height="100%" fill="url(#hero-cells)" />
-    </svg>
+    <img src={withBase('/photos/elodea.webp')} alt="" width="1800" height="1100" decoding="async" />
   </div>
   <div class="lens-ring" aria-hidden="true"><Tunduk size={200} /></div>
 
@@ -58,18 +41,16 @@ const bars = [-24, 0, 24].map((k) => ({ k, h: Math.sqrt(R * R - k * k).toFixed(2
       </div>
     </div>
 
-    <div class="emblem draw" aria-hidden="true">
-      <svg viewBox="0 0 300 300" fill="none" stroke="#2F4A12" stroke-linejoin="miter">
-        <path pathLength="1" stroke-width="7" d="M150 12 270 81v138L150 288 30 219V81Z" />
-        <path pathLength="1" stroke-width="3" d="M150 34 251 92v116L150 266 49 208V92Z" />
-        <g transform="translate(150 150)" stroke="#C9971C" stroke-width="3">
-          <circle pathLength="1" r="78" />
-          <circle pathLength="1" r={R} />
-          {bars.map(({ k, h }) => <path pathLength="1" d={`M${-h} ${k}H${h}`} />)}
-          {bars.map(({ k, h }) => <path pathLength="1" d={`M${k} ${-h}V${h}`} />)}
-        </g>
-      </svg>
-    </div>
+    <figure class="emblem draw">
+      <div class="emblem-box">
+        <img class="photo" src={withBase('/photos/tunduk.webp')} alt={d.photos.tundukAlt} width="900" height="900" />
+        <svg viewBox="0 0 300 300" fill="none" stroke="#2F4A12" stroke-linejoin="miter" aria-hidden="true">
+          <path pathLength="1" stroke-width="7" d="M150 12 270 81v138L150 288 30 219V81Z" />
+          <path pathLength="1" stroke-width="3" stroke="#C9971C" d="M150 34 251 92v116L150 266 49 208V92Z" />
+        </svg>
+      </div>
+      <figcaption class="slide-label">{d.photos.tundukLabel}</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -103,12 +84,23 @@ const bars = [-24, 0, 24].map((k) => ({ k, h: Math.sqrt(R * R - k * k).toFixed(2
   .countdown-value { margin: 0; font: 800 22px/1.3 var(--font-head); color: var(--green); }
   .countdown-value span { font-variant-numeric: tabular-nums; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .emblem svg { width: 100%; max-width: 340px; display: block; margin-inline: auto; }
+  .cells img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .emblem { margin: 0; }
+  .emblem-box { position: relative; width: 100%; max-width: 360px; aspect-ratio: 1; margin-inline: auto; }
+  .emblem-box svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .photo {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    clip-path: polygon(50% 11.33%, 83.67% 30.67%, 83.67% 69.33%, 50% 88.67%, 16.33% 69.33%, 16.33% 30.67%);
+  }
+  .slide-label {
+    width: fit-content; margin: 8px auto 0; padding: 4px 12px; border: 1.5px dashed var(--green-2); border-radius: 6px;
+    background: rgba(255, 255, 255, 0.8); font-size: 13px; font-weight: 600; color: var(--green-2); transform: rotate(-1.5deg);
+  }
 
   @media (max-width: 860px) {
     .hero { padding: 40px 0 56px; }
     .inner { grid-template-columns: 1fr; }
     .emblem { order: -1; }
-    .emblem svg { max-width: 180px; }
+    .emblem-box { max-width: 220px; }
   }
 </style>

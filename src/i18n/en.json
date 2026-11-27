@@ -30,6 +30,10 @@
     "ctaClosed": "Registration is closed",
     "more": "See the schedule"
   },
+  "photos": {
+    "tundukAlt": "Tündük — the crown of a Kyrgyz yurt, seen from inside",
+    "tundukLabel": "Tündük — a symbol of Kyrgyzstan"
+  },
   "sections": {
     "specimen": "Specimen No. ",
     "schedule": "Olympiad schedule",
@@ -115,6 +119,28 @@
       "date": "29 March 2027, during the day",
       "desc": "Winners and prize-winners are honoured at an official ceremony."
     }
+  },
+  "gallery": {
+    "title": "Under the microscope",
+    "note": "Real photographs — the kind of things participants will study and recognise in the tasks.",
+    "items": [
+      {
+        "label": "Specimen: Elodea leaf, ×400",
+        "caption": "Chloroplasts — the green photosynthesis “factories” in every cell."
+      },
+      {
+        "label": "Specimen: diatoms",
+        "caption": "Single-celled algae in silica shells — every shape is unique."
+      },
+      {
+        "label": "Specimen: onion root tip",
+        "caption": "Cells at different stages of mitosis: you can see the chromosomes dividing."
+      },
+      {
+        "label": "Specimen: onion skin, ×40",
+        "caption": "A school-lab classic: the walls of plant cells."
+      }
+    ]
   },
   "rules": {
     "cards": [
@@ -283,7 +309,8 @@
   },
   "footer": {
     "organizer": "Organised by Young Medical Journal (YMJ)",
-    "rights": "© 2026 All-Kyrgyzstan Biology Olympiad"
+    "rights": "© 2026 All-Kyrgyzstan Biology Olympiad",
+    "credits": "Photos: authors and licences"
   },
   "form": {
     "title": "Participant registration",
@@ -325,5 +352,15 @@
       "invalid": "Please check the form fields and try again.",
       "network": "We couldn't send your registration. Check your internet connection and try again, or contact the organizing committee."
     }
+  },
+  "credits": {
+    "title": "Photographs",
+    "intro": "This site uses real photographs from Wikimedia Commons under free licences. Thank you to the authors!",
+    "author": "Author",
+    "license": "Licence",
+    "source": "Source",
+    "publicDomain": "Public domain",
+    "changes": "Images were cropped and compressed for the website.",
+    "back": "Back to home"
   }
 }
