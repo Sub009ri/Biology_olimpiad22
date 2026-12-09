@@ -1,5 +1,5 @@
 ---
-import { withBase } from '../lib/url';
+import { withBase, pagePath } from '../lib/url';
 import { t, type Lang } from '../i18n';
 import Ornament from './Ornament.astro';
 interface Props { lang: Lang }
@@ -12,7 +12,7 @@ const d = t(lang);
     <img src={withBase('/logo.png')} alt={d.meta.siteName} width="1969" height="799" />
     <div>
       <p class="org">{d.footer.organizer}</p>
-      <p class="rights">{d.footer.rights} · <a href={withBase(`/${lang}/credits`)}>{d.footer.credits}</a></p>
+      <p class="rights">{d.footer.rights} · <a href={withBase(pagePath(lang, 'credits'))}>{d.footer.credits}</a></p>
     </div>
   </div>
 </footer>
