@@ -67,6 +67,20 @@ collections:
                   - { label: Член жюри, value: juryMember }
               - { name: photo, label: "Фото (по желанию)", widget: image, required: false }
 
+      - name: sponsors
+        label: Спонсоры и партнёры
+        file: src/data/sponsors.json
+        format: json
+        fields:
+          - name: items
+            label: Спонсоры (лента под командой)
+            hint: "Порядок в списке = порядок в ленте. Без логотипа показывается заглушка «Место для логотипа»."
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Название, widget: string }
+              - { name: logo, label: "Логотип (PNG/SVG, лучше на прозрачном фоне)", widget: image, required: false }
+              - { name: url, label: "Сайт (https://…)", widget: string, required: false }
       - name: contacts
         label: Контакты
         file: src/data/contacts.json
@@ -201,6 +215,14 @@ collections:
                   - { <<: *role_text, name: it, label: IT-координатор }
                   - { <<: *role_text, name: juryChair, label: Председатель жюри }
                   - { <<: *role_text, name: juryMember, label: Член жюри }
+          - name: sponsors
+            label: Спонсоры (подписи)
+            widget: object
+            fields:
+              - { name: title, label: Заголовок, widget: string }
+              - { name: note, label: Подзаголовок, widget: string }
+              - { name: placeholder, label: "Текст заглушки без логотипа", widget: string }
+              - { name: badge, label: "Метка на карточке", widget: string }
           - name: contacts
             label: Контакты (подписи)
             widget: object
@@ -219,11 +241,10 @@ collections:
               - { name: rights, label: Копирайт, widget: string }
               - { name: credits, label: "Ссылка «Фото: авторы»", widget: string }
           - name: photos
-            label: Подписи к фото на первом экране
+            label: Эмблема на первом экране
             widget: object
             fields:
-              - { name: tundukAlt, label: "Описание фото тундука (для незрячих)", widget: string }
-              - { name: tundukLabel, label: Подпись под тундуком, widget: string }
+              - { name: tundukAlt, label: "Описание эмблемы-тундука (для незрячих)", widget: string }
           - name: credits
             label: Страница «Фотографии»
             widget: object

@@ -31,8 +31,7 @@
     "more": "See the schedule"
   },
   "photos": {
-    "tundukAlt": "Tündük — the crown of a Kyrgyz yurt, seen from inside",
-    "tundukLabel": "Tündük — a symbol of Kyrgyzstan"
+    "tundukAlt": "Tündük — a symbol of Kyrgyzstan"
   },
   "sections": {
     "specimen": "Specimen No. ",
@@ -276,6 +275,12 @@
         "detail": "School biology expert: genetics and ecology problems"
       }
     }
+  },
+  "sponsors": {
+    "title": "Sponsors and partners",
+    "note": "Thank you to everyone who supports the olympiad.",
+    "placeholder": "Logo goes here",
+    "badge": "Partner"
   },
   "contacts": {
     "email": "E-mail",

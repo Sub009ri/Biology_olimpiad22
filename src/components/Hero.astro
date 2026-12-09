@@ -41,16 +41,9 @@ const titles = Object.fromEntries(
       </div>
     </div>
 
-    <figure class="emblem draw">
-      <div class="emblem-box">
-        <img class="photo" src={withBase('/photos/tunduk.webp')} alt={d.photos.tundukAlt} width="900" height="900" />
-        <svg viewBox="0 0 300 300" fill="none" stroke="#2F4A12" stroke-linejoin="miter" aria-hidden="true">
-          <path pathLength="1" stroke-width="7" d="M150 12 270 81v138L150 288 30 219V81Z" />
-          <path pathLength="1" stroke-width="3" stroke="#C9971C" d="M150 34 251 92v116L150 266 49 208V92Z" />
-        </svg>
-      </div>
-      <figcaption class="slide-label">{d.photos.tundukLabel}</figcaption>
-    </figure>
+    <div class="emblem">
+      <img class="emblem-img" src={withBase('/photos/tunduk-emblem.webp')} alt={d.photos.tundukAlt} width="715" height="760" fetchpriority="high" />
+    </div>
   </div>
 </section>
 
@@ -86,21 +79,15 @@ const titles = Object.fromEntries(
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .cells img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .emblem { margin: 0; }
-  .emblem-box { position: relative; width: 100%; max-width: 360px; aspect-ratio: 1; margin-inline: auto; }
-  .emblem-box svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .photo {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    clip-path: polygon(50% 11.33%, 83.67% 30.67%, 83.67% 69.33%, 50% 88.67%, 16.33% 69.33%, 16.33% 30.67%);
-  }
-  .slide-label {
-    width: fit-content; margin: 8px auto 0; padding: 4px 12px; border: 1.5px dashed var(--green-2); border-radius: 6px;
-    background: rgba(255, 255, 255, 0.8); font-size: 13px; font-weight: 600; color: var(--green-2); transform: rotate(-1.5deg);
+  .emblem-img {
+    display: block; width: 100%; max-width: 380px; height: auto; margin-inline: auto;
+    filter: drop-shadow(0 10px 24px rgba(120, 20, 30, 0.18));
   }
 
   @media (max-width: 860px) {
     .hero { padding: 40px 0 56px; }
     .inner { grid-template-columns: 1fr; }
     .emblem { order: -1; }
-    .emblem-box { max-width: 220px; }
+    .emblem-img { max-width: 220px; }
   }
 </style>

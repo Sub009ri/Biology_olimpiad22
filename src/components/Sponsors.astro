@@ -1,0 +1,95 @@
+---
+import sponsorsData from '../data/sponsors.json';
+import { withBase } from '../lib/url';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+type Sponsor = { name: string; logo: string | null; url: string | null };
+const items = (sponsorsData.items as Sponsor[]).filter((s) => s.name || s.logo);
+// The list is rendered twice so the strip can loop seamlessly.
+const loop = [...items, ...items];
+---
+{items.length > 0 && (
+  <section class="sponsors" aria-labelledby="sponsors-title">
+    <div class="container head reveal">
+      <h2 id="sponsors-title">{d.sponsors.title}</h2>
+      <p>{d.sponsors.note}</p>
+    </div>
+    <div class="marquee">
+      <ul class="track" style={`--count: ${items.length}`}>
+        {loop.map((s, i) => {
+          const card = (
+            <>
+              <span class="badge">{d.sponsors.badge}</span>
+              <span class="logo">
+                {s.logo
+                  ? <img src={withBase(encodeURI(s.logo))} alt={s.name} loading="lazy" decoding="async" />
+                  : <span class="placeholder">{d.sponsors.placeholder}</span>}
+              </span>
+              <span class="name">{s.name}</span>
+            </>
+          );
+          return (
+            <li class="sponsor" aria-hidden={i >= items.length ? 'true' : undefined}>
+              {s.url ? <a href={s.url} target="_blank" rel="noopener" tabindex={i >= items.length ? -1 : undefined}>{card}</a> : <div>{card}</div>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .sponsors { padding: 24px 0 72px; overflow: hidden; }
+  .head { margin-bottom: 28px; }
+  .head p { color: var(--muted); margin: 0; }
+
+  .marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .track {
+    --card: 220px; --gap: 24px;
+    list-style: none; margin: 0; padding: 8px 0; display: flex; gap: var(--gap); width: max-content;
+    /* Moves left → right: starts shifted by one full set and slides back to 0. */
+    animation: slide-right calc(var(--count) * 6s) linear infinite;
+  }
+  .marquee:hover .track { animation-play-state: paused; }
+  @keyframes slide-right {
+    from { transform: translateX(calc(-1 * var(--count) * (var(--card) + var(--gap)))); }
+    to { transform: translateX(0); }
+  }
+
+  .sponsor { flex: none; width: var(--card); }
+  .sponsor > a, .sponsor > div {
+    position: relative; display: grid; grid-template-rows: 1fr auto; height: 280px; padding: 18px;
+    border: 2px dashed rgba(91, 127, 42, 0.45); border-radius: 24px; text-decoration: none; color: var(--ink);
+    background:
+      repeating-linear-gradient(135deg, rgba(91, 127, 42, 0.09) 0 14px, rgba(91, 127, 42, 0.03) 14px 28px),
+      rgba(255, 255, 255, 0.55);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .sponsor > a:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .badge {
+    position: absolute; top: 14px; right: 14px; padding: 3px 10px; border-radius: 999px;
+    background: #fff; color: var(--green); font: 700 12px/1.4 var(--font-body); letter-spacing: 0.03em;
+    box-shadow: 0 1px 0 rgba(30, 42, 18, 0.08);
+  }
+  .logo { display: grid; place-items: center; padding-top: 22px; }
+  .logo img { max-width: 80%; max-height: 150px; object-fit: contain; }
+  .placeholder { font-weight: 700; color: var(--green); text-align: center; max-width: 14ch; }
+  .name { font-size: 14px; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .track { animation: none; }
+    .sponsor[aria-hidden='true'] { display: none; }
+  }
+  @media (max-width: 600px) {
+    .track { --card: 170px; --gap: 16px; }
+    .sponsor > a, .sponsor > div { height: 220px; }
+  }
+</style>

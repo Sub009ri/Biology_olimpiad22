@@ -54,7 +54,7 @@ describe('photos', () => {
     const { existsSync } = await import('node:fs');
     const photos = (await import('../src/data/photos.json')).default as { files: string[]; author: string; license: string; page: string }[];
     const used = photos.flatMap((p) => p.files);
-    for (const f of ['tunduk', 'elodea']) {
+    for (const f of ['elodea']) {
       expect(used).toContain(f);
       expect(existsSync(`public/photos/${f}.webp`)).toBe(true);
     }
