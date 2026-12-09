@@ -1,0 +1,19 @@
+app = "voobolympiad"
+primary_region = "fra"
+
+[build]
+  [build.args]
+    PUBLIC_FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycby8UsD7uFkvymMdkemur5jR099-xpU9TlyhMJL8rIn5WzotgFAGtZS35Zzkt1mfcxE/exec"
+    SITE_URL = "https://voobolympiad.fly.dev"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
