@@ -1189,7 +1189,6 @@ export function htmlLang(lang: Lang): 'ru' | 'ky' {
     { "name": "Урустамбеков Барсбек", "role": "it", "photo": null }
   ],
   "jury": [
-    { "name": "Жолдошева Гульнур Хаметовна", "role": "juryChair", "photo": null },
     { "name": "Абдирашитов Адилет", "role": "expertGeneral", "photo": null },
     { "name": "Лочинбеков Абдулборий", "role": "expertAnatomy", "photo": null },
     { "name": "Бектаяр Амиркан", "role": "expertGenetics", "photo": null }

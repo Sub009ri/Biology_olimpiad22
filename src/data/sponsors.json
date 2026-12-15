@@ -1,10 +1,7 @@
 {
   "items": [
-    { "name": "Спонсор 1", "logo": null, "url": null },
-    { "name": "Спонсор 2", "logo": null, "url": null },
-    { "name": "Спонсор 3", "logo": null, "url": null },
-    { "name": "Спонсор 4", "logo": null, "url": null },
-    { "name": "Спонсор 5", "logo": null, "url": null },
-    { "name": "Спонсор 6", "logo": null, "url": null }
+    { "name": "International Journal of Science and Research (IJSR)", "logo": "/partners/ijsr.png", "url": "https://www.ijsr.net/", "round": false },
+    { "name": "TECHAIM Public Foundation", "logo": "/partners/techaim.png", "url": "https://techaim.asia/", "round": false },
+    { "name": "Dr. Fathy Ibrahim", "logo": "/partners/fathy-ibrahim.webp", "url": "", "round": true }
   ]
 }

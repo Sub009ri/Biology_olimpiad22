@@ -123,7 +123,7 @@
     "cards": [
       {
         "title": "Who can take part",
-        "text": "Students in grades 7, 8, 9, 10 and 11 at schools in the Kyrgyz Republic."
+        "text": "Students in grades 7, 8, 9, 10 and 11 at schools in the Kyrgyz Republic, with the consent of a parent or legal guardian."
       },
       {
         "title": "Cost",
@@ -200,40 +200,76 @@
           "5.3. All participants who pass the qualifying round receive Certificates of participation."
         ]
       }
-    ]
+    ],
+    "online": {
+      "title": "How to take the online rounds",
+      "beforeTitle": "Before the exam",
+      "before": [
+        "On 8 January get your access to the testing system and complete the connection check.",
+        "Charge your device, check your internet and find a quiet place.",
+        "Round I — 10 January, window 10:00–18:00, 45 minutes for the test. Round II — 15 February, 10:00–15:00.",
+        "Start early: the test must be finished before the window closes."
+      ],
+      "duringTitle": "During the exam",
+      "during": [
+        "Log in only under your own name and never share your access.",
+        "Do not switch tabs or use materials or anyone's help.",
+        "If something breaks, take a screenshot or photo of the screen with the time and write to the organizing committee within 30 minutes."
+      ]
+    }
   },
   "faq": [
     {
-      "q": "How much does it cost to take part?",
-      "a": "Rounds I and II are free. Round III finalists pay an organizational fee of 1,000 som (no more than 1,200 som), which covers printed materials, the finalist kit, diplomas and medals, a coffee break and organising the final. Payment is made after the list of finalists is announced."
+      "q": "Who can take part?",
+      "a": "Students in grades 7–11 at schools in the Kyrgyz Republic, with the consent of a parent or legal guardian."
     },
     {
-      "q": "Who can take part?",
-      "a": "Students in grades 7–11 at any school in the Kyrgyz Republic."
+      "q": "When and how do I register?",
+      "a": "From 15 December 2026 to 6 January 2027, using the online form on this website."
+    },
+    {
+      "q": "How much does it cost?",
+      "a": "Rounds I and II are free. Finalists of the in-person final pay an organizational fee of 1,000 som, which covers printed materials, the finalist kit, diplomas and medals, a coffee break and organising the final. Payment is made only after the list of finalists is announced."
+    },
+    {
+      "q": "When are the rounds?",
+      "a": "Round I — 10 January 2027 (online), Round II — 15 February 2027 (online), final — 27 March 2027 (in person)."
+    },
+    {
+      "q": "Where is the final?",
+      "a": "At the Alymbek Datka Lyceum in Osh."
+    },
+    {
+      "q": "What do I need for the online rounds?",
+      "a": "A computer, tablet or smartphone and a stable internet connection. Access details and instructions arrive on 8 January 2027 at the e-mail you registered with."
     },
     {
       "q": "How does Round I work?",
-      "a": "It is a 45-minute online test. On 10 January 2027 you can start it at any time between 10:00 and 18:00."
+      "a": "It is a 45-minute online test. On 10 January you can start it at any time between 10:00 and 18:00, but you must finish before the window closes — start early."
     },
     {
-      "q": "When will I get access to the test?",
-      "a": "On 8 January 2027, by e-mail to the address you gave when registering."
+      "q": "Can I use books or get help?",
+      "a": "No. Hints, materials and help from other people are prohibited. The platform records switching between tabs."
     },
     {
-      "q": "What do I need to take part?",
-      "a": "A device with a stable internet connection: a computer, laptop, tablet or smartphone."
+      "q": "What if my internet drops or the site freezes?",
+      "a": "Take a screenshot or photo of the screen showing the time and write to the organizing committee within 30 minutes."
+    },
+    {
+      "q": "How do I file an appeal?",
+      "a": "Round I — 18–20 January, Round II — 18–19 February (10:00–15:00), final — 28 March (08:00–16:00). Give your full name, grade, the task number and the reason."
+    },
+    {
+      "q": "Who pays for travel and accommodation for the final?",
+      "a": "The organizing committee will announce this separately before the finalists are named."
+    },
+    {
+      "q": "Will my results be published?",
+      "a": "Only with a parent's consent. Phone numbers and addresses are never published."
     },
     {
       "q": "Can two people register with one e-mail?",
       "a": "No. Only one participant can be registered per e-mail address."
-    },
-    {
-      "q": "Can I appeal my result?",
-      "a": "Yes: after Round I on 18–20 January, after Round II on 18–19 February (10:00–15:00), and at the final on 28 March."
-    },
-    {
-      "q": "When and where is the final?",
-      "a": "On 27–29 March 2027, in person, at the Alymbek Datka Lyceum (Osh). Finalists are announced on 20 February based on the Round II results."
     },
     {
       "q": "What should I bring to the final?",
@@ -279,8 +315,7 @@
   "sponsors": {
     "title": "Sponsors and partners",
     "note": "Thank you to everyone who supports the olympiad.",
-    "placeholder": "Logo goes here",
-    "badge": "Partner"
+    "placeholder": "Logo goes here"
   },
   "contacts": {
     "email": "E-mail",
@@ -313,7 +348,7 @@
     "phoneHint": "+996 and 9 digits",
     "mentor": "Full name of your biology teacher / mentor (optional)",
     "select": "Choose",
-    "consent": "I (or my parent / legal guardian) agree to the processing of personal data for participation in the olympiad",
+    "consent": "I, the parent (legal guardian), agree to the child taking part in the olympiad under its rules and to the processing of the data in this form for running the olympiad",
     "submit": "Submit registration",
     "sending": "Sending…",
     "successTitle": "Registration received!",
@@ -329,12 +364,18 @@
       "email": "Please check the e-mail address",
       "phone": "Use the format +996 and 9 digits",
       "choice": "Please choose an option from the list",
-      "consent": "Consent to data processing is required",
+      "consent": "A parent's consent to participation and data processing is required",
       "duplicate": "This e-mail is already registered. One e-mail — one participant.",
       "closed": "Registration is currently closed.",
       "invalid": "Please check the form fields and try again.",
       "network": "We couldn't send your registration. Check your internet connection and try again, or contact the organizing committee."
-    }
+    },
+    "parentTitle": "Consent of a parent (legal guardian)",
+    "parentName": "Full name of parent / legal guardian",
+    "parentPhone": "Parent's phone",
+    "consentPublish": "I agree to the publication of the full name, school and results (optional)",
+    "consentPhoto": "I agree to photos and videos of the participant and their publication (optional)",
+    "consentNote": "Only responsible members of the organizing committee can see the data. Declining publication or photos does not affect participation. Consent can be withdrawn by writing to the organizing committee."
   },
   "credits": {
     "title": "Photographs",

@@ -73,14 +73,15 @@ collections:
         format: json
         fields:
           - name: items
-            label: Спонсоры (лента под командой)
-            hint: "Порядок в списке = порядок в ленте. Без логотипа показывается заглушка «Место для логотипа»."
+            label: Партнёры (квадраты под командой)
+            hint: "Порядок в списке = порядок на сайте. Квадрат с логотипом ведёт на сайт партнёра, если указана ссылка."
             widget: list
             summary: "{{fields.name}}"
             fields:
               - { name: name, label: Название, widget: string }
               - { name: logo, label: "Логотип (PNG/SVG, лучше на прозрачном фоне)", widget: image, required: false }
               - { name: url, label: "Сайт (https://…)", widget: string, required: false }
+              - { name: round, label: "Круглое фото (для человека)", widget: boolean, required: false, default: false }
       - name: contacts
         label: Контакты
         file: src/data/contacts.json
@@ -181,6 +182,15 @@ collections:
                   - { name: text, label: Текст, widget: text }
               - { name: awardsTitle, label: Заголовок награждения, widget: string }
               - { name: awards, label: Пункты награждения, widget: list, field: { name: item, label: Пункт, widget: text } }
+              - name: online
+                label: Как пройти онлайн-этап
+                widget: object
+                fields:
+                  - { name: title, label: Заголовок, widget: string }
+                  - { name: beforeTitle, label: "Заголовок «До экзамена»", widget: string }
+                  - { name: before, label: Пункты до экзамена, widget: list, field: { name: item, label: Пункт, widget: text } }
+                  - { name: duringTitle, label: "Заголовок «Во время экзамена»", widget: string }
+                  - { name: during, label: Пункты во время экзамена, widget: list, field: { name: item, label: Пункт, widget: text } }
               - { name: fullToggle, label: "Кнопка «Положение полностью»", widget: string }
               - { name: pdf, label: "Кнопка PDF", widget: string }
               - name: full
@@ -222,7 +232,6 @@ collections:
               - { name: title, label: Заголовок, widget: string }
               - { name: note, label: Подзаголовок, widget: string }
               - { name: placeholder, label: "Текст заглушки без логотипа", widget: string }
-              - { name: badge, label: "Метка на карточке", widget: string }
           - name: contacts
             label: Контакты (подписи)
             widget: object
@@ -278,7 +287,13 @@ collections:
               - { name: phoneHint, label: Подсказка к телефону, widget: string }
               - { name: mentor, label: Наставник, widget: string }
               - { name: select, label: "«Выберите»", widget: string }
-              - { name: consent, label: Согласие, widget: text }
+              - { name: parentTitle, label: Заголовок блока родителя, widget: string }
+              - { name: parentName, label: Ф.И.О. родителя, widget: string }
+              - { name: parentPhone, label: Телефон родителя, widget: string }
+              - { name: consent, label: "Согласие родителя (обязательное)", widget: text }
+              - { name: consentPublish, label: "Согласие на публикацию (по желанию)", widget: text }
+              - { name: consentPhoto, label: "Согласие на фото/видео (по желанию)", widget: text }
+              - { name: consentNote, label: Пояснение под согласиями, widget: text }
               - { name: submit, label: Кнопка отправки, widget: string }
               - { name: sending, label: "Текст «Отправляем…»", widget: string }
               - { name: successTitle, label: Успех — заголовок, widget: string }
