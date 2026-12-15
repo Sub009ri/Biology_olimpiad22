@@ -30,7 +30,9 @@ if (root) {
       lastName: s('lastName'), firstName: s('firstName'), patronymic: s('patronymic'),
       grade: s('grade'), region: s('region'), district: s('district'), school: s('school'),
       email: s('email'), phone: s('phone'), mentor: s('mentor'),
-      consent: fd.get('consent') === 'on', website: s('website'), lang: root.dataset.lang ?? 'ru',
+      parentName: s('parentName'), parentPhone: s('parentPhone'),
+      consent: fd.get('consent') === 'on',
+      consentPublish: fd.get('consentPublish') === 'on', consentPhoto: fd.get('consentPhoto') === 'on', website: s('website'), lang: root.dataset.lang ?? 'ru',
     };
   };
 
@@ -59,7 +61,12 @@ if (root) {
       return;
     }
 
-    const payload = { ...data, email: normalizeEmail(data.email), phone: normalizePhone(data.phone) };
+    const payload = {
+      ...data,
+      email: normalizeEmail(data.email),
+      phone: normalizePhone(data.phone),
+      parentPhone: normalizePhone(data.parentPhone),
+    };
     const label = submitBtn.textContent;
     submitBtn.disabled = true;
     submitBtn.textContent = msgs.sending;

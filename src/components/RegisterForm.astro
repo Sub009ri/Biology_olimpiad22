@@ -101,9 +101,27 @@ const msgs = { ...f.errors, sending: f.sending };
         <label for="website">Website</label>
         <input id="website" name="website" tabindex="-1" autocomplete="off" />
       </div>
+      <h2 class="parent-title wide">{f.parentTitle}</h2>
+      <div class="field">
+        <label for="parentName">{f.parentName} *</label>
+        <input id="parentName" name="parentName" autocomplete="off" />
+        <p class="error" data-error-for="parentName" hidden></p>
+      </div>
+      <div class="field">
+        <label for="parentPhone">{f.parentPhone} *</label>
+        <input id="parentPhone" name="parentPhone" type="tel" inputmode="tel" placeholder="+996 555 123 456" />
+        <p class="error" data-error-for="parentPhone" hidden></p>
+      </div>
       <div class="field wide">
-        <label class="check"><input type="checkbox" name="consent" /> <span>{f.consent}</span></label>
+        <label class="check"><input type="checkbox" name="consent" /> <span>{f.consent} *</span></label>
         <p class="error" data-error-for="consent" hidden></p>
+      </div>
+      <div class="field wide">
+        <label class="check"><input type="checkbox" name="consentPublish" /> <span>{f.consentPublish}</span></label>
+      </div>
+      <div class="field wide">
+        <label class="check"><input type="checkbox" name="consentPhoto" /> <span>{f.consentPhoto}</span></label>
+        <p class="hint">{f.consentNote}</p>
       </div>
     </div>
     <p class="form-error" data-form-error role="alert" hidden></p>
@@ -125,6 +143,7 @@ const msgs = { ...f.errors, sending: f.sending };
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; margin-bottom: 20px; }
   .field { display: flex; flex-direction: column; gap: 6px; }
   .wide { grid-column: 1 / -1; }
+  .parent-title { margin: 10px 0 0; font-size: 1.15rem; padding-top: 14px; border-top: 1px dashed var(--line); }
   label { font-weight: 600; }
   input, select {
     font: inherit; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);

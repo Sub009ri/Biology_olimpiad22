@@ -11,7 +11,8 @@ const REGIONS = {
   'jalal-abad': 'Джалал-Абадская область', 'issyk-kul': 'Иссык-Кульская область',
   'naryn': 'Нарынская область', 'osh': 'Ошская область', 'talas': 'Таласская область', 'chui': 'Чуйская область',
 };
-const HEADERS = ['Время', 'Фамилия', 'Имя', 'Отчество', 'Класс', 'Область', 'Город/район', 'Школа', 'E-mail', 'Телефон', 'Наставник', 'Язык'];
+const HEADERS = ['Время', 'Фамилия', 'Имя', 'Отчество', 'Класс', 'Область', 'Город/район', 'Школа', 'E-mail', 'Телефон', 'Наставник', 'Язык',
+  'Родитель', 'Телефон родителя', 'Согласие на публикацию', 'Согласие на фото/видео'];
 const EMAIL_COL = 9;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -38,6 +39,10 @@ function doPost(e) {
     str(d.lastName) && str(d.firstName) && GRADES.indexOf(str(d.grade)) !== -1 &&
     REGIONS[str(d.region)] && str(d.district) && str(d.school) &&
     EMAIL_RE.test(email) && phone && d.consent === true;
+  // Parent consent block (added 15.12.2026). Older cached pages don't send it, so it's checked only when present.
+  const hasParent = d.parentName !== undefined || d.parentPhone !== undefined;
+  const parentPhone = hasParent ? normPhone(str(d.parentPhone)) : '';
+  if (valid && hasParent && !(str(d.parentName) && parentPhone)) return json({ ok: false, error: 'invalid' });
   if (!valid) return json({ ok: false, error: 'invalid' });
 
   const lock = LockService.getScriptLock();
@@ -54,6 +59,7 @@ function doPost(e) {
     sheet.appendRow([
       now, str(d.lastName), str(d.firstName), str(d.patronymic), str(d.grade), REGIONS[str(d.region)],
       str(d.district), str(d.school), email, phone, str(d.mentor), ['ru', 'kg', 'en'].indexOf(str(d.lang)) !== -1 ? str(d.lang).toUpperCase() : 'RU',
+      str(d.parentName), parentPhone, d.consentPublish === true ? 'да' : 'нет', d.consentPhoto === true ? 'да' : 'нет',
     ].map(safe));
   } finally {
     lock.releaseLock();
@@ -68,6 +74,9 @@ function getSheet() {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
     sheet.setFrozenRows(1);
+  } else if (sheet.getLastColumn() < HEADERS.length) {
+    // Sheet created before new columns were added: extend the header row.
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   }
   return sheet;
 }

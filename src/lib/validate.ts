@@ -9,7 +9,11 @@ export interface RegistrationData {
   email: string;
   phone: string;
   mentor: string;
+  parentName: string;
+  parentPhone: string;
   consent: boolean;
+  consentPublish: boolean;
+  consentPhoto: boolean;
   website: string;
   lang: string;
 }
@@ -47,6 +51,9 @@ export function validateRegistration(d: RegistrationData, regionIds: string[]): 
   else if (!EMAIL_RE.test(normalizeEmail(d.email))) e.email = 'email';
   if (blank(d.phone)) e.phone = 'required';
   else if (normalizePhone(d.phone) === null) e.phone = 'phone';
+  if (blank(d.parentName)) e.parentName = 'required';
+  if (blank(d.parentPhone)) e.parentPhone = 'required';
+  else if (normalizePhone(d.parentPhone) === null) e.parentPhone = 'phone';
   if (!d.consent) e.consent = 'required';
 
   return e;

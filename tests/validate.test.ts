@@ -7,7 +7,8 @@ const regions = ['chui', 'bishkek'];
 const valid: RegistrationData = {
   lastName: 'Асанов', firstName: 'Бакыт', patronymic: '', grade: '9', region: 'chui',
   district: 'Сокулукский район', school: 'Школа №1', email: ' Bakyt@Mail.kg ', phone: '+996 555 123 456',
-  mentor: '', consent: true, website: '', lang: 'ru',
+  mentor: '', parentName: 'Асанова Айгуль', parentPhone: '0700 111 222',
+  consent: true, consentPublish: false, consentPhoto: false, website: '', lang: 'ru',
 };
 
 describe('normalizePhone', () => {
@@ -55,6 +56,14 @@ describe('validateRegistration', () => {
   it('checks phone format', () => {
     expect(validateRegistration({ ...valid, phone: '' }, regions).phone).toBe('required');
     expect(validateRegistration({ ...valid, phone: '12345' }, regions).phone).toBe('phone');
+  });
+  it('requires a parent name and a valid parent phone', () => {
+    const e = validateRegistration({ ...valid, parentName: ' ', parentPhone: '' }, regions);
+    expect(e).toEqual({ parentName: 'required', parentPhone: 'required' });
+    expect(validateRegistration({ ...valid, parentPhone: '123' }, regions).parentPhone).toBe('phone');
+  });
+  it('treats publication and photo consent as optional', () => {
+    expect(validateRegistration({ ...valid, consentPublish: false, consentPhoto: false }, regions)).toEqual({});
   });
   it('requires consent', () => {
     expect(validateRegistration({ ...valid, consent: false }, regions).consent).toBe('required');
