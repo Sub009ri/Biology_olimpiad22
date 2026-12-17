@@ -2,6 +2,9 @@ const SHEET_NAME = 'Участники';
 // ID таблицы (из её адреса: docs.google.com/spreadsheets/d/<ID>/edit). Нужен, если скрипт создан
 // отдельно от таблицы; если скрипт открыт через «Расширения → Apps Script», можно оставить пустым.
 const SPREADSHEET_ID = '';
+// Ключ для адреса со статистикой (?key=...). Пусто = статистика выключена.
+// Можно задать и свойством скрипта STATS_KEY.
+const STATS_KEY = '';
 // Окно регистрации. Переопределяется свойствами скрипта OPEN / CLOSE (ISO, например 2026-12-15T00:00:00+06:00).
 const DEFAULT_OPEN = '2026-12-15T00:00:00+06:00';
 const DEFAULT_CLOSE = '2027-01-06T23:59:59+06:00';
@@ -65,6 +68,29 @@ function doPost(e) {
     lock.releaseLock();
   }
   return json({ ok: true });
+}
+
+// Статистика без персональных данных: GET <адрес веб-приложения>?key=<STATS_KEY>
+function doGet(e) {
+  const expected = STATS_KEY || PropertiesService.getScriptProperties().getProperty('STATS_KEY') || '';
+  const key = (e && e.parameter && e.parameter.key) || '';
+  if (!expected || key !== expected) return json({ ok: false, error: 'forbidden' });
+  const rows = getSheet().getDataRange().getValues().slice(1).filter((r) => r[EMAIL_COL - 1]);
+  const count = (pick) => rows.reduce((acc, r) => {
+    const k = String(pick(r) || '—');
+    acc[k] = (acc[k] || 0) + 1;
+    return acc;
+  }, {});
+  return json({
+    ok: true,
+    total: rows.length,
+    byDay: count((r) => Utilities.formatDate(new Date(r[0]), 'Asia/Bishkek', 'yyyy-MM-dd')),
+    byGrade: count((r) => r[4]),
+    byRegion: count((r) => r[5]),
+    byLang: count((r) => r[11]),
+    withParent: rows.filter((r) => r[12]).length,
+    updated: Utilities.formatDate(new Date(), 'Asia/Bishkek', 'yyyy-MM-dd HH:mm'),
+  });
 }
 
 function getSheet() {
