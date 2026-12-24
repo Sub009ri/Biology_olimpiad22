@@ -309,6 +309,14 @@
       "juryMember": {
         "title": "Jury member",
         "detail": "School biology expert: genetics and ecology problems"
+      },
+      "curator": {
+        "title": "Scientific supervisor",
+        "detail": "Head of the Department of Botany, General Biological Disciplines and Biology Teaching Methods, Osh State University; senior lecturer"
+      },
+      "orgMember": {
+        "title": "Organizing committee member",
+        "detail": ""
       }
     }
   },

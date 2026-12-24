@@ -1,7 +1,34 @@
 {
   "items": [
-    { "name": "International Journal of Science and Research (IJSR)", "logo": "/partners/ijsr.png", "url": "https://www.ijsr.net/", "round": false },
-    { "name": "TECHAIM Public Foundation", "logo": "/partners/techaim.png", "url": "https://techaim.asia/", "round": false },
-    { "name": "Dr. Fathy Ibrahim", "logo": "/partners/fathy-ibrahim.webp", "url": "", "round": true }
+    {
+      "name": "International Journal of Science and Research (IJSR)",
+      "logo": "/partners/ijsr.png",
+      "url": "https://www.ijsr.net/",
+      "round": false
+    },
+    {
+      "name": "TECHAIM Public Foundation",
+      "logo": "/partners/techaim.png",
+      "url": "https://techaim.asia/",
+      "round": false
+    },
+    {
+      "name": "Dr. Fathy Ibrahim",
+      "logo": "/partners/fathy-ibrahim.webp",
+      "url": "",
+      "round": true
+    },
+    {
+      "name": "International Biology Competition (IBioC)",
+      "logo": "/partners/ibioc.png",
+      "url": "https://ibioc.org",
+      "round": false
+    },
+    {
+      "name": "Ошский государственный университет (ОшГУ)",
+      "logo": "/partners/oshsu.svg",
+      "url": "https://oshsu.kg/",
+      "round": false
+    }
   ]
 }

@@ -52,6 +52,7 @@ collections:
                   - { label: Заместитель председателя, value: deputy }
                   - { label: Ответственный секретарь, value: secretary }
                   - { label: IT-координатор олимпиады, value: it }
+                  - { label: Член оргкомитета, value: orgMember }
               - { name: photo, label: "Фото (по желанию)", widget: image, required: false }
           - name: jury
             label: Жюри
@@ -63,6 +64,7 @@ collections:
                 label: Роль
                 widget: select
                 options:
+                  - { label: Научный куратор, value: curator }
                   - { label: Председатель жюри, value: juryChair }
                   - { label: Член жюри, value: juryMember }
               - { name: photo, label: "Фото (по желанию)", widget: image, required: false }
@@ -225,6 +227,8 @@ collections:
                   - { <<: *role_text, name: it, label: IT-координатор }
                   - { <<: *role_text, name: juryChair, label: Председатель жюри }
                   - { <<: *role_text, name: juryMember, label: Член жюри }
+                  - { <<: *role_text, name: curator, label: Научный куратор }
+                  - { <<: *role_text, name: orgMember, label: Член оргкомитета }
           - name: sponsors
             label: Спонсоры (подписи)
             widget: object

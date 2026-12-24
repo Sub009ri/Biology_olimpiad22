@@ -19,9 +19,29 @@
       "name": "Урустамбеков Барсбек",
       "role": "it",
       "photo": null
+    },
+    {
+      "name": "Матназаров Кадырбек",
+      "role": "orgMember",
+      "photo": null
+    },
+    {
+      "name": "Джолдубаев Эридан",
+      "role": "orgMember",
+      "photo": null
+    },
+    {
+      "name": "Бакиров Нурел",
+      "role": "orgMember",
+      "photo": null
     }
   ],
   "jury": [
+    {
+      "name": "Маматкулов Орозбай Идирисович",
+      "role": "curator",
+      "photo": null
+    },
     {
       "name": "Ыктыяр Амирхан",
       "role": "juryMember",
